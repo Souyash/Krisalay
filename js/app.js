@@ -1,16 +1,16 @@
 (function () {
-  const header = document.getElementById('ftco-navbar');
   const backToTopBtn = document.getElementById('backToTopBtn');
+  const mobileToggleBtn = document.getElementById('mobileToggleBtn');
+  const mainNav = document.getElementById('mainNav');
 
-  function handleScroll() {
-    const y = window.scrollY;
-    header.classList.toggle('scrolled', y > 40);
-    if (backToTopBtn) {
-      backToTopBtn.hidden = y < 450;
-    }
-  }
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
+  // Back to top visibility
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (backToTopBtn) backToTopBtn.hidden = window.scrollY < 450;
+    },
+    { passive: true }
+  );
 
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
@@ -18,25 +18,12 @@
     });
   }
 
-  // Mobile menu toggle
-  const mobileToggleBtn = document.getElementById('mobileToggleBtn');
-  const mainNav = document.getElementById('mainNav');
+  // Mobile Menu
   mobileToggleBtn.addEventListener('click', () => {
     const isOpen = mainNav.classList.toggle('open');
     mobileToggleBtn.setAttribute('aria-expanded', String(isOpen));
   });
 
-  // Mobile dropdown toggles
-  document.querySelectorAll('.has-dropdown .dropdown-toggle').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (window.innerWidth < 992) {
-        const isOpen = btn.parentElement.classList.toggle('open');
-        btn.setAttribute('aria-expanded', String(isOpen));
-      }
-    });
-  });
-
-  // Close mobile nav on link click
   mainNav.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       mainNav.classList.remove('open');
@@ -44,78 +31,108 @@
     });
   });
 
-  // Scroll Reveal Animations (GPU-friendly)
+  // About Us Interactive Tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.tab;
+      tabBtns.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      tabPanels.forEach((p) => {
+        p.hidden = p.id !== targetId;
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+    });
+  });
+
+  // Scroll Reveal Animations
   const revealItems = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
+            obs.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.1 }
     );
-    revealItems.forEach((el) => revealObserver.observe(el));
+    revealItems.forEach((el) => observer.observe(el));
   } else {
     revealItems.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // Smooth Ease-Out Counter (0 -> 9,000)
+  // Counter Animation (0 -> 9,000)
   const counterEl = document.getElementById('counterNumber');
-  let counterStarted = false;
-  function animateCounter() {
-    if (counterStarted || !counterEl) return;
-    counterStarted = true;
+  let counterRan = false;
+  function runCounter() {
+    if (counterRan || !counterEl) return;
+    counterRan = true;
     const target = Number(counterEl.dataset.target) || 9000;
-    const duration = 1400;
+    const duration = 1200;
     const start = performance.now();
-
     function step(now) {
       const t = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - t, 4); // easeOutQuart
+      const eased = 1 - Math.pow(1 - t, 4);
       counterEl.textContent = Math.floor(eased * target).toLocaleString('en-IN');
-      if (t < 1) {
-        requestAnimationFrame(step);
-      } else {
-        counterEl.textContent = target.toLocaleString('en-IN');
-      }
+      if (t < 1) requestAnimationFrame(step);
+      else counterEl.textContent = target.toLocaleString('en-IN');
     }
     requestAnimationFrame(step);
   }
-
   if ('IntersectionObserver' in window && counterEl) {
-    const counterObserver = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          animateCounter();
-          counterObserver.disconnect();
-        }
-      },
-      { threshold: 0.25 }
-    );
-    counterObserver.observe(counterEl);
+    const cObs = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        runCounter();
+        cObs.disconnect();
+      }
+    });
+    cObs.observe(counterEl);
   } else {
-    animateCounter();
+    runCounter();
   }
+
+  // Interactive Donation Impact Selector
+  const impactMap = {
+    500: 'Provides learning kits & school supplies for 1 rural child.',
+    1000: 'Funds nutritious mid-day meals for 10 children in our centers.',
+    2500: 'Supports a village Learning Hub with teaching aids for a month.',
+    5000: 'Sponsors a preventive healthcare & hygiene camp for a rural cluster.',
+  };
+  let selectedDonationAmount = 500;
+  const impactPreviewEl = document.getElementById('impactPreviewText');
+
+  document.querySelectorAll('.impact-amt-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document
+        .querySelectorAll('.impact-amt-btn')
+        .forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedDonationAmount = Number(btn.dataset.amt);
+      if (impactPreviewEl) {
+        impactPreviewEl.textContent =
+          impactMap[selectedDonationAmount] || impactMap[500];
+      }
+    });
+  });
 
   // Video Modal
   const videoModal = document.getElementById('videoModal');
   const youtubeFrame = document.getElementById('youtubeFrame');
-  const videoUrl = 'https://www.youtube.com/embed/ESg1UiRQ9AA?autoplay=1';
-
   document.getElementById('openVideoBtn').addEventListener('click', () => {
-    youtubeFrame.src = videoUrl;
+    youtubeFrame.src = 'https://www.youtube.com/embed/ESg1UiRQ9AA?autoplay=1';
     videoModal.hidden = false;
   });
-
   function closeVideo() {
     videoModal.hidden = true;
     youtubeFrame.src = '';
   }
-
   document.getElementById('closeVideoBtn').addEventListener('click', closeVideo);
   videoModal.addEventListener('click', (e) => {
     if (e.target === videoModal) closeVideo();
@@ -127,21 +144,23 @@
   const donateSuccess = document.getElementById('donateSuccess');
   const donorAmountInput = document.getElementById('donorAmount');
 
+  function syncModalAmount(amt) {
+    donorAmountInput.value = amt;
+    document.querySelectorAll('.amt-btn').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.amt) === Number(amt));
+    });
+  }
+
   document.querySelectorAll('.open-donate-trigger').forEach((btn) => {
     btn.addEventListener('click', () => {
+      syncModalAmount(selectedDonationAmount);
       donateModal.hidden = false;
       mainNav.classList.remove('open');
     });
   });
 
   document.querySelectorAll('.amt-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document
-        .querySelectorAll('.amt-btn')
-        .forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      donorAmountInput.value = btn.dataset.amt;
-    });
+    btn.addEventListener('click', () => syncModalAmount(btn.dataset.amt));
   });
 
   function closeDonate() {
@@ -149,7 +168,6 @@
     donateSuccess.hidden = true;
     donateFormWrap.hidden = false;
   }
-
   document.getElementById('closeDonateBtn').addEventListener('click', closeDonate);
   document.getElementById('donateDoneBtn').addEventListener('click', closeDonate);
   donateModal.addEventListener('click', (e) => {

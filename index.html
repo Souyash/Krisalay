@@ -6,16 +6,12 @@
     <title>Kishalay Foundation — Early Education, Child Nutrition &amp; Rural Healthcare NGO</title>
     <meta
       name="description"
-      content="Kishalay Foundation is a non-profit organization founded in 2013 in Kolkata, West Bengal, empowering 9,000+ rural children across 48 centers in the Sundarbans, Purulia, Murshidabad, and Jharkhand through early education, nutrition, and healthcare."
-    />
-    <meta
-      name="keywords"
-      content="Kishalay Foundation, NGO Kolkata, Sundarbans education NGO, child nutrition West Bengal, rural healthcare India, donate education India, Biplab Das"
+      content="Kishalay Foundation is a non-profit organization founded in 2013 in Kolkata, West Bengal, empowering 9,000+ rural children across 48 centers in the Sundarbans, Purulia, Murshidabad, and Jharkhand."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://kishalayfoundation.in/" />
 
-    <!-- Open Graph / Social SEO -->
+    <!-- Open Graph & Twitter -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Kishalay Foundation — Ending Illiteracy &amp; Poverty From the Ground Up" />
     <meta
@@ -27,20 +23,9 @@
       property="og:image"
       content="https://kishalayfoundation.in/crafts/kishalayFoundation/images/bg_1_1.jpeg"
     />
-
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Kishalay Foundation — Rural Education &amp; Nutrition NGO" />
-    <meta
-      name="twitter:description"
-      content="Reaching 9,000+ children across 48 centers in the Sundarbans, Purulia, Murshidabad, and Jharkhand."
-    />
-    <meta
-      name="twitter:image"
-      content="https://kishalayfoundation.in/crafts/kishalayFoundation/images/bg_1_1.jpeg"
-    />
 
-    <!-- Performance: Preconnect & Preload Hero Image -->
+    <!-- Performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://kishalayfoundation.in" />
@@ -51,25 +36,25 @@
       fetchpriority="high"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Dosis:wght@500;600;700&family=Overpass:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Dosis:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
 :root {
-  --primary: #f7ca44;
-  --primary-soft: #fff7dc;
-  --green: #28a745;
-  --green-dark: #1e7e34;
-  --red: #dc3545;
-  --dark: #1f2421;
-  --text: #495057;
-  --muted: #6c757d;
-  --light-bg: #f8f9fa;
-  --tinted-bg: #fbfaf6;
-  --white: #ffffff;
-  --border: #e9ecef;
-  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.1);
+  --emerald: #166534;
+  --emerald-dark: #14532d;
+  --emerald-soft: #ecfdf5;
+  --amber: #f59e0b;
+  --amber-soft: #fffbeb;
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --ink: #1e293b;
+  --muted: #475569;
+  --subtle: #64748b;
+  --border: #e2e8f0;
+  --radius: 16px;
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
 }
 
 *,
@@ -84,19 +69,23 @@ html {
 
 body {
   margin: 0;
-  font-family: "Overpass", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.7;
-  color: var(--text);
-  background: var(--white);
+  color: var(--ink);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4 {
-  font-family: "Dosis", sans-serif;
-  color: var(--dark);
+  font-family: "Dosis", "Plus Jakarta Sans", sans-serif;
+  color: #0f172a;
   margin-top: 0;
-  line-height: 1.25;
+  line-height: 1.22;
+}
+
+p {
+  margin: 0;
 }
 
 a {
@@ -109,8 +98,12 @@ img {
   max-width: 100%;
 }
 
+button, input, textarea {
+  font-family: inherit;
+}
+
 :focus-visible {
-  outline: 3px solid var(--primary);
+  outline: 3px solid var(--amber);
   outline-offset: 2px;
 }
 
@@ -118,11 +111,11 @@ img {
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--dark);
-  color: var(--white);
+  background: var(--emerald-dark);
+  color: #fff;
   padding: 10px 16px;
   z-index: 100;
-  border-radius: 0 0 6px 0;
+  border-radius: 0 0 8px 0;
 }
 
 .skip-link:focus {
@@ -130,18 +123,17 @@ img {
 }
 
 .container {
-  max-width: 1160px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 0 18px;
+  padding: 0 20px;
 }
 
 /* Reveal Animations */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
@@ -150,14 +142,8 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 /* Buttons */
@@ -165,76 +151,69 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 11px 22px;
-  background: var(--green);
-  color: var(--white);
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
   border: none;
-  border-radius: 8px;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
 }
 
-.btn:hover {
-  background: var(--green-dark);
+.btn-primary {
+  background: var(--emerald);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(22, 101, 52, 0.25);
+}
+
+.btn-primary:hover {
+  background: var(--emerald-dark);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(40, 167, 69, 0.25);
 }
 
-.btn-red {
-  background: var(--red);
+.btn-amber {
+  background: var(--amber);
+  color: #0f172a;
 }
 
-.btn-red:hover {
-  background: #b81d2c;
-  box-shadow: 0 6px 16px rgba(220, 53, 69, 0.28);
+.btn-amber:hover {
+  background: #d97706;
+  color: #fff;
 }
 
-.btn-green {
-  background: var(--green);
+.btn-outline {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(6px);
 }
 
-.btn-white {
-  background: var(--white);
-  color: var(--dark);
-  padding: 11px 32px;
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.24);
 }
 
-.btn-white:hover {
-  background: #f1f3f5;
-  box-shadow: var(--shadow-sm);
+.btn-soft {
+  background: var(--emerald-soft);
+  color: var(--emerald-dark);
 }
 
-.btn-success-lg {
-  background: var(--green);
-  padding: 14px 32px;
-}
-
-.btn-success-lg:hover {
-  background: var(--white);
-  color: var(--green);
+.btn-soft:hover {
+  background: #d1fae5;
 }
 
 .btn-full {
   width: 100%;
 }
 
-/* Header & Navbar */
+/* Sticky Clean Header */
 .site-header {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
   z-index: 40;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 100%);
-  transition: background-color 0.28s ease, box-shadow 0.28s ease;
-}
-
-.site-header.scrolled {
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid var(--border);
 }
 
 .nav-container {
@@ -242,13 +221,18 @@ img {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  min-height: 76px;
-  padding-top: 8px;
-  padding-bottom: 8px;
+  min-height: 74px;
+  gap: 16px;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .navbar-brand img {
-  height: 50px;
+  height: 46px;
   width: auto;
   object-fit: contain;
 }
@@ -257,20 +241,17 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(0, 0, 0, 0.55);
-  color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 6px;
-  padding: 7px 14px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
   font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.site-header.scrolled .navbar-toggler {
-  background: var(--dark);
-}
-
-@media (min-width: 992px) {
+@media (min-width: 900px) {
   .navbar-toggler {
     display: none;
   }
@@ -279,29 +260,24 @@ img {
 .nav-collapse {
   display: none;
   width: 100%;
+  padding-bottom: 16px;
 }
 
 .nav-collapse.open {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: var(--white);
-  border-radius: 10px;
-  padding: 16px;
-  margin-top: 10px;
-  box-shadow: var(--shadow-md);
 }
 
-@media (min-width: 992px) {
+@media (min-width: 900px) {
   .nav-collapse {
     display: flex !important;
     flex-direction: row;
     align-items: center;
     justify-content: flex-end;
     width: auto;
-    gap: 14px;
-    background: transparent !important;
-    box-shadow: none !important;
+    padding-bottom: 0;
+    gap: 24px;
   }
 }
 
@@ -314,105 +290,44 @@ img {
   gap: 4px;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 900px) {
   .navbar-nav {
     flex-direction: row;
     align-items: center;
+    gap: 6px;
   }
-}
-
-.nav-item {
-  position: relative;
 }
 
 .nav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 8px 13px;
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
   font-size: 15px;
   font-weight: 500;
-  color: var(--white);
-  background: none;
-  border: none;
-  cursor: pointer;
-  transition: color 0.2s;
-}
-
-.nav-collapse.open .nav-link,
-.site-header.scrolled .nav-link {
-  color: var(--dark);
+  color: var(--muted);
+  transition: color 0.18s, background-color 0.18s;
 }
 
 .nav-link:hover {
-  color: var(--primary);
+  color: var(--emerald-dark);
+  background: var(--emerald-soft);
 }
 
-.dropdown-menu {
-  display: none;
-  flex-direction: column;
-  background: var(--white);
-  border-radius: 8px;
-  padding: 6px 0;
-  min-width: 215px;
-  box-shadow: var(--shadow-md);
-  border: 1px solid var(--border);
-}
-
-.nav-item.open .dropdown-menu {
-  display: flex;
-}
-
-@media (min-width: 992px) {
-  .dropdown-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-  }
-  .nav-item.has-dropdown:hover .dropdown-menu {
-    display: flex;
-  }
-}
-
-.dropdown-item {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 9px 16px;
-  font-size: 14px;
-  color: var(--dark);
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-
-.dropdown-item:hover {
-  background: var(--light-bg);
-  color: var(--green);
-}
-
-.btn-donate-nav {
-  padding: 9px 16px;
-  white-space: nowrap;
-}
-
-/* Hero Banner */
+/* Hero Section */
 .hero-banner {
   position: relative;
-  min-height: 600px;
+  min-height: 540px;
   background-size: cover;
   background-position: center;
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 130px 18px 90px;
+  padding: 72px 0 96px;
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(16, 24, 20, 0.62) 0%, rgba(16, 24, 20, 0.52) 100%);
+  background: linear-gradient(100deg, rgba(15, 23, 42, 0.84) 0%, rgba(20, 83, 45, 0.68) 100%);
 }
 
 .hero-content {
@@ -421,78 +336,46 @@ img {
 }
 
 .hero-inner {
-  max-width: 780px;
-  margin: 0 auto;
+  max-width: 720px;
 }
 
-.hero-eyebrow {
-  display: inline-block;
-  padding: 5px 14px;
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(247, 202, 68, 0.22);
-  border: 1px solid rgba(247, 202, 68, 0.55);
-  color: var(--primary);
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  color: #fde68a;
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   margin-bottom: 18px;
 }
 
 .hero-heading {
-  color: var(--white);
-  font-size: clamp(28px, 4.2vw, 48px);
-  font-weight: 600;
-  line-height: 1.22;
-  margin-bottom: 32px;
+  color: #ffffff;
+  font-size: clamp(32px, 4.5vw, 50px);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero-sub {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 18px;
+  max-width: 600px;
+  margin-bottom: 28px;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-}
-
-.btn-donate-hero {
-  padding: 13px 28px;
-  font-size: 16px;
-}
-
-.play-video-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  background: none;
-  border: none;
-  color: var(--white);
-  font-size: 17px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.play-icon-wrap {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  border: 2px solid var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  transition: background-color 0.2s, color 0.2s, transform 0.2s;
-}
-
-.play-video-link:hover .play-icon-wrap {
-  background: var(--white);
-  color: var(--dark);
-  transform: scale(1.06);
+  gap: 14px;
 }
 
 /* Impact Strip */
 .impact-strip {
-  margin-top: -38px;
+  margin-top: -48px;
   position: relative;
   z-index: 5;
   padding-bottom: 24px;
@@ -510,63 +393,63 @@ img {
   }
 }
 
-.impact-stat {
-  background: var(--white);
+.impact-card {
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 24px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
   text-align: center;
 }
 
-.highlight-stat {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--dark);
+.impact-card.primary-stat {
+  background: var(--amber);
+  border-color: var(--amber);
 }
 
 .impact-kicker {
-  display: block;
-  font-size: 13px;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-  opacity: 0.85;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.primary-stat .impact-kicker,
+.primary-stat .impact-sub {
+  color: #1e293b;
 }
 
 .counter-number,
 .impact-value {
   font-family: "Dosis", sans-serif;
-  font-size: 44px;
+  font-size: 46px;
   font-weight: 700;
   line-height: 1.1;
   margin: 6px 0;
-  color: var(--dark);
+  color: #0f172a;
 }
 
 .impact-sub {
   font-size: 14px;
-  opacity: 0.88;
+  color: var(--subtle);
 }
 
-/* Sections & Cards */
+/* Sections */
 .site-section {
   padding: 68px 0;
 }
 
-.section-tinted {
-  background: var(--tinted-bg);
+.section-white {
+  background: var(--surface);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
 
-.bg-light {
-  background: var(--light-bg);
-}
-
-.section-header-center {
+.section-head {
   text-align: center;
-  margin-bottom: 40px;
+  max-width: 680px;
+  margin: 0 auto 38px;
 }
 
 .section-kicker {
@@ -575,100 +458,169 @@ img {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--green);
+  color: var(--emerald);
   margin-bottom: 6px;
 }
 
-.section-heading {
-  font-size: clamp(26px, 3vw, 34px);
-  margin-bottom: 0;
-}
-
-.two-col-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
-}
-
-@media (min-width: 900px) {
-  .two-col-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.col-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.info-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 28px;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.info-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-}
-
-.featured-info-card {
-  background: var(--primary-soft);
-  border-color: rgba(247, 202, 68, 0.6);
-}
-
-.card-badge {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--green-dark);
-  background: rgba(40, 167, 69, 0.12);
-  padding: 3px 10px;
-  border-radius: 999px;
+.section-head h2 {
+  font-size: clamp(28px, 3.2vw, 36px);
   margin-bottom: 10px;
 }
 
-.info-card h2 {
-  font-size: 26px;
-  margin-bottom: 12px;
-}
-
-.lead {
+.section-head p {
+  color: var(--muted);
   font-size: 16px;
-  line-height: 1.72;
-  margin: 0;
 }
 
-.body-text {
-  margin-top: 12px;
-  font-size: 15px;
-}
-
-.donate-cta-wrap {
-  margin-top: 18px;
-}
-
-.program-list,
-.team-list {
-  margin: 12px 0 0;
-  padding-left: 18px;
+/* Interactive About Tabs */
+.tabs-nav {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
-  font-size: 15px;
+  margin-bottom: 28px;
 }
 
-/* 3-Column Program & News Cards */
-.three-col-grid {
+.tab-btn {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  border-color: var(--emerald);
+  color: var(--emerald-dark);
+}
+
+.tab-btn.active {
+  background: var(--emerald);
+  color: #fff;
+  border-color: var(--emerald);
+}
+
+.tab-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.about-split {
   display: grid;
   grid-template-columns: 1fr;
   gap: 28px;
+}
+
+@media (min-width: 768px) {
+  .about-split {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: start;
+  }
+}
+
+.vision-mission-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mini-highlight {
+  background: var(--amber-soft);
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.mini-highlight.green {
+  background: var(--emerald-soft);
+  border-color: #a7f3d0;
+}
+
+.mini-highlight h3 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.mini-highlight p {
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.clean-list {
+  margin: 14px 0 0;
+  padding-left: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .clean-list.two-col {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 28px;
+  }
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .team-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.team-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.team-card strong {
+  display: block;
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.team-card span {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--emerald);
+  margin: 2px 0 6px;
+}
+
+.team-card p {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* 3-Column Programs & News */
+.three-col-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
 }
 
 @media (min-width: 768px) {
@@ -677,153 +629,187 @@ img {
   }
 }
 
-.program-card,
-.post-entry {
-  background: var(--white);
+.card {
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  transition: transform 0.24s ease, box-shadow 0.24s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
-.program-card:hover,
-.post-entry:hover {
+.card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
 }
 
-.card-img-wrap {
-  overflow: hidden;
+.card-media {
   aspect-ratio: 3 / 2;
-  background: var(--light-bg);
+  overflow: hidden;
+  background: #f1f5f9;
 }
 
-.img-palette {
+.card-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s ease;
+  transition: transform 0.4s ease;
 }
 
-.program-card:hover .img-palette,
-.post-entry:hover .img-palette {
-  transform: scale(1.05);
+.card:hover .card-media img {
+  transform: scale(1.04);
 }
 
-.card-body-pad {
+.card-body {
   padding: 22px;
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
 }
 
-.program-card {
-  text-align: center;
-}
-
-.program-card h3,
-.post-entry h3 {
+.card-body h3 {
   font-size: 21px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
-.program-card p,
-.post-entry p {
+.card-body p {
   font-size: 14.5px;
-  margin: 0;
-}
-
-.post-date {
-  font-size: 12.5px;
   color: var(--muted);
-  font-weight: 600;
 }
 
-.link-underline {
-  color: var(--green);
+.card-date {
+  font-size: 12.5px;
   font-weight: 600;
+  color: var(--emerald);
+}
+
+.card-link {
   font-size: 14px;
-  display: inline-block;
-  margin-top: 4px;
+  font-weight: 600;
+  color: var(--emerald);
 }
 
-.link-underline:hover {
+.card-link:hover {
   text-decoration: underline;
 }
 
-/* Featured Success Stories & Contact */
-.featured-section {
-  position: relative;
-  padding: 76px 0;
-  background-size: cover;
-  background-position: center;
-}
-
-.featured-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(247, 202, 68, 0.88);
-}
-
-.featured-content {
-  position: relative;
-  z-index: 2;
-}
-
-.featured-grid {
+/* Interactive Donation Impact Box */
+.donate-banner {
+  background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 36px;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 36px;
+  gap: 28px;
   align-items: center;
-}
-
-@media (min-width: 768px) {
-  .featured-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.featured-media img {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
   box-shadow: var(--shadow-md);
 }
 
-.featured-eyebrow {
-  display: block;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--dark);
-  font-weight: 700;
+@media (min-width: 900px) {
+  .donate-banner {
+    grid-template-columns: 1fr 1fr;
+    padding: 48px;
+  }
+}
+
+.donate-banner h2 {
+  color: #fff;
+  font-size: clamp(26px, 3vw, 34px);
   margin-bottom: 10px;
 }
 
-.featured-copy h2 {
-  font-size: clamp(22px, 2.5vw, 27px);
-  font-weight: 500;
-  margin-bottom: 24px;
+.donate-banner p {
+  color: rgba(255, 255, 255, 0.88);
 }
 
-/* FAQ Section (AEO) */
-.faq-container {
-  max-width: 820px;
+.impact-selector-box {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  padding: 22px;
 }
 
-.faq-list {
+.impact-amt-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.impact-amt-btn {
+  padding: 9px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.impact-amt-btn.active {
+  background: var(--amber);
+  color: #0f172a;
+  border-color: var(--amber);
+}
+
+.impact-preview-text {
+  background: rgba(15, 23, 42, 0.28);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14.5px;
+  margin-bottom: 16px;
+}
+
+/* Success Story Split */
+.story-split {
+  background: var(--amber-soft);
+  border: 1px solid #fde68a;
+  border-radius: 20px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 820px) {
+  .story-split {
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+  }
+}
+
+.story-media img {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+}
+
+.story-copy {
+  padding: 32px;
+}
+
+.story-copy h2 {
+  font-size: clamp(22px, 2.5vw, 28px);
+  margin: 8px 0 20px;
+}
+
+/* FAQ Accordion */
+.faq-wrap {
+  max-width: 800px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
 .faq-item {
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 18px 22px;
@@ -831,23 +817,22 @@ img {
 }
 
 .faq-item summary {
-  font-family: "Dosis", sans-serif;
+  font-family: "Dosis", "Plus Jakarta Sans", sans-serif;
   font-size: 19px;
   font-weight: 700;
-  color: var(--dark);
+  color: #0f172a;
   cursor: pointer;
   list-style: none;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 12px;
 }
 
 .faq-item summary::after {
   content: "+";
   font-size: 22px;
-  color: var(--green);
-  flex-shrink: 0;
+  color: var(--emerald);
 }
 
 .faq-item[open] summary::after {
@@ -855,15 +840,43 @@ img {
 }
 
 .faq-item p {
-  margin: 12px 0 0;
+  margin-top: 10px;
   font-size: 15px;
-  color: var(--text);
+  color: var(--muted);
 }
 
-/* Contact Form */
-.contact-form-wrap h2 {
-  font-size: 32px;
-  margin-bottom: 18px;
+/* Contact Section */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 820px) {
+  .contact-grid {
+    grid-template-columns: 0.95fr 1.05fr;
+  }
+}
+
+.contact-photo {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.contact-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
 }
 
 .form-group {
@@ -872,31 +885,19 @@ img {
 
 .form-group label {
   display: block;
-  color: var(--dark);
+  font-size: 13.5px;
   font-weight: 600;
-  font-size: 14px;
   margin-bottom: 5px;
-}
-
-.req {
-  color: var(--red);
 }
 
 .form-group input,
 .form-group textarea {
   width: 100%;
   padding: 11px 14px;
-  border: 1px solid rgba(0, 0, 0, 0.14);
-  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
   font-size: 15px;
-  font-family: inherit;
-  background: var(--white);
-}
-
-.contact-success {
-  background: rgba(255, 255, 255, 0.94);
-  padding: 24px;
-  border-radius: 12px;
+  background: var(--bg);
 }
 
 .contact-success[hidden] {
@@ -905,71 +906,66 @@ img {
 
 /* Footer */
 .footer {
-  background: var(--dark);
-  color: rgba(255, 255, 255, 0.82);
-  padding: 64px 0 32px;
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 56px 0 28px;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 36px;
-  padding-bottom: 36px;
+  gap: 32px;
+  padding-bottom: 32px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 @media (min-width: 768px) {
   .footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.2fr 1fr 1fr;
   }
 }
 
-.heading-section {
-  color: var(--white);
+.footer h3 {
+  color: #fff;
   font-size: 17px;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 18px;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
 }
 
 .social-links {
   display: flex;
-  gap: 14px;
+  gap: 12px;
 }
 
 .social-links img {
-  height: 46px;
-  width: 46px;
-  transition: transform 0.2s;
+  width: 40px;
+  height: 40px;
 }
 
-.social-links a:hover img {
-  transform: translateY(-2px);
-}
-
-.contact-info-list {
+.footer-links {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
+  font-size: 14.5px;
 }
 
-.contact-info-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
+.footer-links a:hover {
+  color: #fff;
+  text-decoration: underline;
 }
 
 .footer-bottom {
-  padding-top: 24px;
+  padding-top: 22px;
   text-align: center;
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.65);
+  font-size: 13.5px;
+  color: #94a3b8;
 }
 
-/* Back to top */
+/* Back to Top */
 .back-to-top {
   position: fixed;
   right: 20px;
@@ -978,8 +974,8 @@ img {
   height: 44px;
   border-radius: 50%;
   border: none;
-  background: var(--green);
-  color: var(--white);
+  background: var(--emerald);
+  color: #fff;
   font-size: 20px;
   font-weight: 700;
   cursor: pointer;
@@ -995,8 +991,8 @@ img {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(3px);
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(4px);
   z-index: 60;
   display: flex;
   align-items: center;
@@ -1010,18 +1006,18 @@ img {
 
 .modal-card {
   position: relative;
-  background: var(--white);
-  border-radius: 14px;
+  background: var(--surface);
+  border-radius: 16px;
   max-width: 480px;
   width: 100%;
   padding: 28px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.28);
 }
 
 .modal-video {
   max-width: 820px;
   padding: 14px;
-  background: #000000;
+  background: #000;
 }
 
 .modal-close {
@@ -1031,18 +1027,15 @@ img {
   background: none;
   border: none;
   font-size: 28px;
-  line-height: 1;
-  color: var(--muted);
+  color: var(--subtle);
   cursor: pointer;
-  z-index: 5;
 }
 
 .modal-video .modal-close {
-  color: var(--white);
+  color: #fff;
 }
 
 .video-frame-wrap {
-  position: relative;
   aspect-ratio: 16 / 9;
   width: 100%;
 }
@@ -1051,35 +1044,29 @@ img {
   width: 100%;
   height: 100%;
   border: none;
-  border-radius: 8px;
-}
-
-.modal-sub {
-  font-size: 14px;
-  color: var(--text);
-  margin: 8px 0 16px;
+  border-radius: 10px;
 }
 
 .donate-amounts {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
-  margin-bottom: 14px;
+  margin: 14px 0;
 }
 
 .amt-btn {
   padding: 9px;
-  border: 1px solid #ced4da;
+  border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--light-bg);
-  font-weight: 600;
+  background: var(--bg);
+  font-weight: 700;
   cursor: pointer;
 }
 
 .amt-btn.active {
-  background: var(--green);
-  color: var(--white);
-  border-color: var(--green);
+  background: var(--emerald);
+  color: #fff;
+  border-color: var(--emerald);
 }
 
 .donate-form {
@@ -1090,14 +1077,8 @@ img {
 
 .donate-form input {
   padding: 10px 12px;
-  border: 1px solid #ced4da;
+  border: 1px solid #cbd5e1;
   border-radius: 8px;
-  font-size: 14px;
-}
-
-.modal-success {
-  text-align: center;
-  padding: 16px 0;
 }
 
 .modal-success[hidden] {
@@ -1108,8 +1089,8 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f1ece1;
-  color: var(--dark);
+  background: #f1f5f9;
+  color: var(--ink);
   font-weight: 600;
   font-size: 14px;
   padding: 16px;
@@ -1117,9 +1098,8 @@ img {
 }
 
 </style>
-    
 
-    <!-- Structured Data (SEO + AEO) -->
+    <!-- SEO + AEO JSON-LD -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -1130,11 +1110,7 @@ img {
             "url": "https://kishalayfoundation.in/",
             "logo": "https://kishalayfoundation.in/crafts/kishalayFoundation/images/logo.png",
             "foundingDate": "2013-08-23",
-            "founder": {
-              "@type": "Person",
-              "name": "Biplab Das"
-            },
-            "description": "A non-profit social development organization working to improve early education, child nutrition, preventive healthcare, and livelihoods in remote rural communities of West Bengal and Jharkhand.",
+            "founder": { "@type": "Person", "name": "Biplab Das" },
             "address": {
               "@type": "PostalAddress",
               "streetAddress": "4, Bhowmick Park, Kamrabad, Sonarpur",
@@ -1149,14 +1125,6 @@ img {
               "email": "kishalayfoundation@gmail.com",
               "contactType": "customer support"
             },
-            "areaServed": [
-              "Sundarbans, West Bengal",
-              "South 24 Parganas, West Bengal",
-              "North 24 Parganas, West Bengal",
-              "Purulia, West Bengal",
-              "Murshidabad, West Bengal",
-              "Silli, Jharkhand"
-            ],
             "sameAs": [
               "https://www.facebook.com/KishalayFoundationNew/",
               "https://www.instagram.com/kishalayfoundation",
@@ -1207,15 +1175,15 @@ img {
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Navbar -->
-    <header class="site-header" id="ftco-navbar">
+    <!-- Clean, Easy-to-Use Header -->
+    <header class="site-header">
       <div class="container nav-container">
         <a class="navbar-brand" href="#home">
           <img
             src="https://kishalayfoundation.in/crafts/kishalayFoundation/images/logo.png"
-            alt="Kishalay Foundation logo"
-            width="160"
-            height="52"
+            alt="Kishalay Foundation"
+            width="150"
+            height="46"
             data-fallback="Kishalay Foundation"
           />
         </a>
@@ -1230,61 +1198,16 @@ img {
           <span>&#9776;</span> Menu
         </button>
 
-        <nav class="nav-collapse" id="mainNav" aria-label="Main navigation">
+        <nav class="nav-collapse" id="mainNav" aria-label="Primary navigation">
           <ul class="navbar-nav">
-            <li class="nav-item">
-              <a class="nav-link" href="#home">Home</a>
-            </li>
-
-            <li class="nav-item has-dropdown">
-              <button type="button" class="nav-link dropdown-toggle" aria-expanded="false">
-                About Us <span class="caret" aria-hidden="true">&#9662;</span>
-              </button>
-              <div class="dropdown-menu">
-                <a class="dropdown-item" href="#who-we-are">Who Are We</a>
-                <a class="dropdown-item" href="#latest-news">News And Events</a>
-                <a class="dropdown-item" href="#programs">Annual Reports</a>
-                <a class="dropdown-item" href="#faq">FAQs</a>
-                <a class="dropdown-item" href="#contactUs">Contact Us</a>
-              </div>
-            </li>
-
-            <li class="nav-item has-dropdown">
-              <button type="button" class="nav-link dropdown-toggle" aria-expanded="false">
-                Make A Difference <span class="caret" aria-hidden="true">&#9662;</span>
-              </button>
-              <div class="dropdown-menu">
-                <a class="dropdown-item" href="#programs">Early Education</a>
-                <a class="dropdown-item" href="#programs">Child Nutrition</a>
-                <a class="dropdown-item" href="#programs">Preventive Healthcare</a>
-              </div>
-            </li>
-
-            <li class="nav-item has-dropdown">
-              <button type="button" class="nav-link dropdown-toggle" aria-expanded="false">
-                Resources <span class="caret" aria-hidden="true">&#9662;</span>
-              </button>
-              <div class="dropdown-menu">
-                <a class="dropdown-item" href="#who-we-are">Download Brochure</a>
-                <a class="dropdown-item" href="#success-stories">Media Coverage</a>
-                <a class="dropdown-item" href="#latest-news">Newsletter</a>
-              </div>
-            </li>
-
-            <li class="nav-item has-dropdown">
-              <button type="button" class="nav-link dropdown-toggle" aria-expanded="false">
-                Be A Change Maker <span class="caret" aria-hidden="true">&#9662;</span>
-              </button>
-              <div class="dropdown-menu">
-                <a class="dropdown-item" href="#programs">Sponsor a Learning Hub</a>
-                <button type="button" class="dropdown-item open-donate-trigger">Donate Now</button>
-                <a class="dropdown-item" href="#programs">Mission Learning</a>
-                <a class="dropdown-item" href="#footer">Get the App</a>
-              </div>
-            </li>
+            <li><a class="nav-link" href="#about">About Us</a></li>
+            <li><a class="nav-link" href="#programs">Programs</a></li>
+            <li><a class="nav-link" href="#donate-impact">How Donations Help</a></li>
+            <li><a class="nav-link" href="#latest-news">News</a></li>
+            <li><a class="nav-link" href="#faq">FAQ</a></li>
+            <li><a class="nav-link" href="#contactUs">Contact</a></li>
           </ul>
-
-          <button type="button" class="btn btn-donate-nav open-donate-trigger">
+          <button type="button" class="btn btn-primary open-donate-trigger">
             Donate Now
           </button>
         </nav>
@@ -1292,7 +1215,7 @@ img {
     </header>
 
     <main id="main-content">
-      <!-- Hero Banner -->
+      <!-- Clear Hero Banner -->
       <section
         id="home"
         class="hero-banner"
@@ -1301,37 +1224,39 @@ img {
         <div class="hero-overlay"></div>
         <div class="container hero-content">
           <div class="hero-inner reveal is-visible">
-            <span class="hero-eyebrow">Serving Rural Bengal &amp; Jharkhand Since 2013</span>
+            <span class="hero-pill">Rural Education &amp; Nutrition NGO &bull; Since 2013</span>
             <h1 class="hero-heading">
               100% of your donation is used for ending illiteracy and poverty from the ground up.
             </h1>
+            <p class="hero-sub">
+              We partner with rural communities in the Sundarbans, Purulia, Murshidabad, and Jharkhand to give every child quality early education, daily nutrition, and basic healthcare.
+            </p>
             <div class="hero-actions">
-              <button type="button" class="btn btn-donate-hero open-donate-trigger">
-                Donate Now
+              <button type="button" class="btn btn-amber open-donate-trigger">
+                Donate Now &rarr;
               </button>
-              <button type="button" class="play-video-link" id="openVideoBtn">
-                <span class="play-icon-wrap" aria-hidden="true">&#9654;</span>
-                <span>Watch Video</span>
+              <button type="button" class="btn btn-outline" id="openVideoBtn">
+                &#9654; Watch Our Story
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Impact Counter & Quick Highlights -->
+      <!-- Impact Numbers Strip -->
       <section class="impact-strip">
         <div class="container impact-grid reveal">
-          <div class="impact-stat highlight-stat">
-            <span class="impact-kicker">Reached directly over</span>
+          <div class="impact-card primary-stat">
+            <span class="impact-kicker">Reached Directly Over</span>
             <div class="counter-number" id="counterNumber" data-target="9000">0</div>
             <span class="impact-sub">Children in 48 Centers</span>
           </div>
-          <div class="impact-stat">
+          <div class="impact-card">
             <span class="impact-kicker">Founded</span>
             <div class="impact-value">2013</div>
-            <span class="impact-sub">23 August • Section 8 Non-Profit</span>
+            <span class="impact-sub">23 August &bull; Section 8 Non-Profit</span>
           </div>
-          <div class="impact-stat">
+          <div class="impact-card">
             <span class="impact-kicker">Active Regions</span>
             <div class="impact-value">6+</div>
             <span class="impact-sub">Sundarbans, Purulia, Murshidabad &amp; Jharkhand</span>
@@ -1339,128 +1264,157 @@ img {
         </div>
       </section>
 
-      <!-- About, Vision, Mission, What We Do & Team -->
-      <section id="who-we-are" class="site-section">
+      <!-- Interactive Tabbed About Section (Easy to Digest) -->
+      <section id="about" class="site-section">
         <div class="container">
-          <div class="two-col-grid">
-            <!-- Left Column: Vision, Mission, Programs -->
-            <div class="col-stack">
-              <article class="info-card reveal">
-                <span class="card-badge">Purpose</span>
-                <h2>Our Vision</h2>
-                <p class="lead">
-                  To nurture a generation of joyful, confident, and compassionate learners through play,
-                  sustainability, and community-driven education — empowering rural India to grow with
-                  equality, dignity, and purpose.
-                </p>
-              </article>
+          <div class="section-head reveal">
+            <span class="section-kicker">Get To Know Us</span>
+            <h2>Simple, Transparent &amp; Community-Driven</h2>
+            <p>
+              Explore our story, what we do on the ground, where we work, and the leadership team guiding Kishalay Foundation.
+            </p>
+          </div>
 
-              <article class="info-card reveal">
-                <span class="card-badge">Commitment</span>
-                <h2>Our Mission</h2>
-                <p class="lead">
-                  Our mission is to make a difference in early education and basic healthcare in remote rural
-                  India. We want to make positive interventions in early education, nutrition and basic
-                  healthcare in rural India. We hope to bridge the digital divide to the extent we can. No Rural
-                  Indian Child should be deprived of quality early education.
-                </p>
-              </article>
+          <div class="tabs-nav reveal" role="tablist" aria-label="About Kishalay Foundation">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-who">
+              Who We Are
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-what">
+              What We Do (6 Programs)
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-where">
+              Where We Work
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-team">
+              Our Team
+            </button>
+          </div>
 
-              <article class="info-card reveal">
-                <span class="card-badge">Programs</span>
-                <h2>What We Do</h2>
-                <p class="lead">We run a range of programs designed to uplift rural communities:</p>
-                <ul class="program-list">
-                  <li>
-                    <strong>Early Education:</strong> Partnering with government schools in remote villages to improve
-                    teaching quality, learning environments, and holistic child development.
-                  </li>
-                  <li>
-                    <strong>Child Nutrition &amp; Health:</strong> Emphasizing nutritious diets for children and preventive healthcare outreach.
-                  </li>
-                  <li>
-                    <strong>Sports &amp; Physical Development:</strong> Organizing sports intervention programs and
-                    training camps to support physical and mental growth.
-                  </li>
-                  <li>
-                    <strong>Community &amp; Livelihood Support:</strong> Fruit sapling distribution, organic
-                    farming, and small-scale livestock programs to promote sustainable livelihoods.
-                  </li>
-                  <li>
-                    <strong>Women Empowerment:</strong> Engaging and empowering rural women through employment,
-                    skills development, and community programs.
-                  </li>
-                  <li>
-                    <strong>Disaster Relief &amp; Support:</strong> Providing food, essentials, and recovery support during
-                    natural calamities in affected regions.
-                  </li>
-                </ul>
-              </article>
-            </div>
-
-            <!-- Right Column: Who Are We, Where We Work, Team -->
-            <div class="col-stack">
-              <article class="info-card featured-info-card reveal">
-                <span class="card-badge">About Us</span>
-                <h2>Who Are We?</h2>
-                <p class="lead">
-                  <strong>Kishalay Foundation</strong> is a <strong>non-profit social development organization</strong> working to improve
-                  lives in <strong>remote and underprivileged rural communities of India</strong>, especially in <strong>West
-                  Bengal’s Sundarbans</strong> and economically backward areas such as <strong>Purulia</strong> and
-                  <strong>Murshidabad</strong>. We also have presence in the state of Jharkhand since 2024.
+          <!-- Tab 1: Who We Are -->
+          <div class="tab-panel reveal" id="tab-who" role="tabpanel">
+            <div class="about-split">
+              <div>
+                <h3>Who Are We?</h3>
+                <p style="margin-top: 10px;">
+                  <strong>Kishalay Foundation</strong> is a <strong>non-profit social development organization</strong> working to improve lives in remote and underprivileged rural communities of India—especially in <strong>West Bengal’s Sundarbans</strong>, <strong>Purulia</strong>, and <strong>Murshidabad</strong>, and in <strong>Jharkhand</strong> since 2024.
                 </p>
-                <p class="body-text">
-                  Founded on 23 August 2013 by a team of social entrepreneurs led by Biplab Das, the
-                  Foundation was established with a belief that quality early education, nutrition, and basic
-                  healthcare can transform the future of rural children and communities.
+                <p style="margin-top: 12px; color: var(--muted);">
+                  Founded on 23 August 2013 by a team of social entrepreneurs led by Biplab Das, we believe quality early education, nutrition, and basic healthcare can transform the future of rural children and families.
                 </p>
-                <div class="donate-cta-wrap">
-                  <button type="button" class="btn btn-red open-donate-trigger">Donate Now</button>
+                <div style="margin-top: 20px;">
+                  <button type="button" class="btn btn-primary open-donate-trigger">Support Our Mission</button>
                 </div>
-              </article>
+              </div>
 
-              <article class="info-card reveal">
-                <span class="card-badge">Footprint</span>
-                <h2>Where We Work</h2>
-                <p class="lead">
-                  Our headquarters is in Sonarpur, Kolkata, West Bengal (India) with regional operating
-                  centers in rural clusters such as Godkhali and Gosaba in the Sundarbans.
-                  We also operate programs in districts including South 24 Parganas, North 24 Parganas,
-                  Purulia, Murshidabad, and Silli block of Jharkhand.
-                </p>
-              </article>
+              <div class="vision-mission-stack">
+                <div class="mini-highlight">
+                  <h3>Our Vision</h3>
+                  <p>
+                    To nurture a generation of joyful, confident, and compassionate learners through play, sustainability, and community-driven education—empowering rural India to grow with equality, dignity, and purpose.
+                  </p>
+                </div>
+                <div class="mini-highlight green">
+                  <h3>Our Mission</h3>
+                  <p>
+                    To make positive interventions in early education, child nutrition, and basic healthcare in remote rural India while bridging the digital divide. No rural Indian child should be deprived of quality early education.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
 
-              <article class="info-card reveal">
-                <span class="card-badge">Leadership</span>
-                <h2>Our Team</h2>
-                <ul class="team-list">
-                  <li><strong>Biplab Das</strong> — Founder &amp; Chief Functionary (Vision &amp; Strategic Growth)</li>
-                  <li><strong>Jhilam Nandi</strong> — Co-Founder (Partnerships, Communication &amp; Outreach)</li>
-                  <li><strong>Tulana Das &amp; Sipra Das Maity</strong> — Directors (Governance &amp; Implementation)</li>
-                  <li><strong>Saurabh Kumar</strong> — Advisor (Strategy, Technology &amp; Innovation)</li>
-                  <li><strong>Manas Maity</strong> — Chief Operating Officer (Daily Operations &amp; Field Coordination)</li>
-                </ul>
-              </article>
+          <!-- Tab 2: What We Do -->
+          <div class="tab-panel" id="tab-what" role="tabpanel" hidden>
+            <h3>What We Do</h3>
+            <p style="color: var(--muted); margin-top: 6px;">
+              Six interconnected programs designed to uplift rural children, women, and families:
+            </p>
+            <ul class="clean-list two-col">
+              <li>
+                <strong>Early Education:</strong> Partnering with government schools in remote villages to improve teaching quality, learning environments, and holistic child development.
+              </li>
+              <li>
+                <strong>Child Nutrition &amp; Health:</strong> Emphasizing nutritious diets for children and preventive healthcare outreach.
+              </li>
+              <li>
+                <strong>Sports &amp; Physical Development:</strong> Organizing sports intervention programs and training camps to support physical and mental growth.
+              </li>
+              <li>
+                <strong>Community &amp; Livelihood Support:</strong> Fruit sapling distribution, organic farming, and small-scale livestock programs for sustainable livelihoods.
+              </li>
+              <li>
+                <strong>Women Empowerment:</strong> Engaging and empowering rural women through employment, skills development, and community programs.
+              </li>
+              <li>
+                <strong>Disaster Relief &amp; Support:</strong> Providing food, essentials, and recovery support during natural calamities in affected regions.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Tab 3: Where We Work -->
+          <div class="tab-panel" id="tab-where" role="tabpanel" hidden>
+            <h3>Where We Work</h3>
+            <p style="margin-top: 10px; max-width: 72ch;">
+              Our headquarters is located at <strong>4, Bhowmick Park, Kamrabad, Sonarpur, Kolkata - 700150, West Bengal</strong>, with regional operating centers in rural clusters including <strong>Godkhali</strong> and <strong>Gosaba</strong> in the Sundarbans.
+            </p>
+            <ul class="clean-list two-col">
+              <li><strong>Sundarbans (Godkhali &amp; Gosaba)</strong> — Island &amp; remote riverine learning centers</li>
+              <li><strong>South 24 Parganas &amp; North 24 Parganas</strong> — Primary school &amp; nutrition clusters</li>
+              <li><strong>Purulia</strong> — Education Hub near Kuki Dam, Jhalda</li>
+              <li><strong>Murshidabad</strong> — Rural literacy &amp; women’s outreach</li>
+              <li><strong>Silli Block, Jharkhand</strong> — Expanded rural education programs (since 2024)</li>
+            </ul>
+          </div>
+
+          <!-- Tab 4: Our Team -->
+          <div class="tab-panel" id="tab-team" role="tabpanel" hidden>
+            <h3 style="margin-bottom: 16px;">Leadership &amp; Governance</h3>
+            <div class="team-grid">
+              <div class="team-card">
+                <strong>Biplab Das</strong>
+                <span>Founder &amp; Chief Functionary</span>
+                <p>Drives the vision, rural cluster model, and strategic growth of the foundation.</p>
+              </div>
+              <div class="team-card">
+                <strong>Jhilam Nandi</strong>
+                <span>Co-Founder</span>
+                <p>Leads partnerships, communication, and outreach initiatives to expand impact.</p>
+              </div>
+              <div class="team-card">
+                <strong>Tulana Das &amp; Sipra Das Maity</strong>
+                <span>Directors</span>
+                <p>Ensure strong governance and effective implementation across all programs.</p>
+              </div>
+              <div class="team-card">
+                <strong>Saurabh Kumar</strong>
+                <span>Advisor</span>
+                <p>Provides guidance on strategy, technology, and digital literacy innovation.</p>
+              </div>
+              <div class="team-card">
+                <strong>Manas Maity</strong>
+                <span>Chief Operating Officer (COO)</span>
+                <p>Oversees daily operations and smooth coordination of field programs.</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       <!-- 3 Core Programs -->
-      <section id="programs" class="site-section section-tinted">
+      <section id="programs" class="site-section section-white">
         <div class="container">
-          <div class="section-header-center reveal">
+          <div class="section-head reveal">
             <span class="section-kicker">Make A Difference</span>
-            <h2 class="section-heading">Our Core Initiatives</h2>
+            <h2>Our 3 Core Pillars</h2>
+            <p>Focused, high-impact interventions that address the root causes of rural poverty.</p>
           </div>
 
           <div class="three-col-grid">
-            <article class="program-card reveal">
-              <div class="card-img-wrap">
+            <article class="card reveal">
+              <div class="card-media">
                 <img
                   src="https://kishalayfoundation.in/crafts/kishalayFoundation/images/s1.jpg"
-                  alt="Early Education program in rural primary schools"
-                  class="img-palette"
+                  alt="Early Education in rural primary schools"
                   loading="lazy"
                   decoding="async"
                   width="360"
@@ -1468,19 +1422,20 @@ img {
                   data-fallback="Early Education"
                 />
               </div>
-              <div class="card-body-pad">
-                <h3>Early Education</h3>
-                <p>We work with Government Primary Schools in most remote rural villages.</p>
-                <a href="#who-we-are" class="link-underline">Learn More &rarr;</a>
+              <div class="card-body">
+                <div>
+                  <h3>Early Education</h3>
+                  <p>We work with Government Primary Schools in the most remote rural villages to build joyful classrooms.</p>
+                </div>
+                <a href="#about" class="card-link">Explore Education &rarr;</a>
               </div>
             </article>
 
-            <article class="program-card reveal">
-              <div class="card-img-wrap">
+            <article class="card reveal">
+              <div class="card-media">
                 <img
                   src="https://kishalayfoundation.in/crafts/kishalayFoundation/images/s2.jpg"
-                  alt="Child Nutrition program providing healthy meals"
-                  class="img-palette"
+                  alt="Child Nutrition program"
                   loading="lazy"
                   decoding="async"
                   width="360"
@@ -1488,19 +1443,20 @@ img {
                   data-fallback="Child Nutrition"
                 />
               </div>
-              <div class="card-body-pad">
-                <h3>Child Nutrition</h3>
-                <p>We have always believed that One Can’t Learn with an Empty Stomach!.</p>
-                <a href="#who-we-are" class="link-underline">Learn More &rarr;</a>
+              <div class="card-body">
+                <div>
+                  <h3>Child Nutrition</h3>
+                  <p>We have always believed that one can’t learn with an empty stomach—ensuring daily nourishment.</p>
+                </div>
+                <a href="#donate-impact" class="card-link">Support Meals &rarr;</a>
               </div>
             </article>
 
-            <article class="program-card reveal">
-              <div class="card-img-wrap">
+            <article class="card reveal">
+              <div class="card-media">
                 <img
                   src="https://kishalayfoundation.in/crafts/kishalayFoundation/images/s3.png"
-                  alt="Preventive Healthcare outreach in rural communities"
-                  class="img-palette"
+                  alt="Preventive Healthcare outreach"
                   loading="lazy"
                   decoding="async"
                   width="360"
@@ -1508,29 +1464,56 @@ img {
                   data-fallback="Preventive Healthcare"
                 />
               </div>
-              <div class="card-body-pad">
-                <h3>Preventive Healthcare</h3>
-                <p>In one of India’s most backward and poorest region, Kishalay Foundation.</p>
-                <a href="#contactUs" class="link-underline">Support Healthcare &rarr;</a>
+              <div class="card-body">
+                <div>
+                  <h3>Preventive Healthcare</h3>
+                  <p>Delivering basic healthcare and hygiene awareness in India’s most underserved rural regions.</p>
+                </div>
+                <a href="#contactUs" class="card-link">Partner With Us &rarr;</a>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Success Stories Featured Section -->
-      <section
-        id="success-stories"
-        class="featured-section"
-        style="background-image: url('https://kishalayfoundation.in/crafts/kishalayFoundation/images/bg_3.jpg');"
-      >
-        <div class="featured-overlay"></div>
-        <div class="container featured-content">
-          <div class="featured-grid reveal">
-            <div class="featured-media">
+      <!-- Interactive Donation Impact Banner -->
+      <section id="donate-impact" class="site-section">
+        <div class="container">
+          <div class="donate-banner reveal">
+            <div>
+              <span class="hero-pill" style="margin-bottom: 12px;">100% Direct Impact</span>
+              <h2>See What Your Contribution Provides</h2>
+              <p>
+                Select an amount to see the immediate difference it makes for children in our 48 rural learning centers.
+              </p>
+            </div>
+
+            <div class="impact-selector-box">
+              <div class="impact-amt-row">
+                <button type="button" class="impact-amt-btn active" data-amt="500">&#8377;500</button>
+                <button type="button" class="impact-amt-btn" data-amt="1000">&#8377;1,000</button>
+                <button type="button" class="impact-amt-btn" data-amt="2500">&#8377;2,500</button>
+                <button type="button" class="impact-amt-btn" data-amt="5000">&#8377;5,000</button>
+              </div>
+              <div class="impact-preview-text" id="impactPreviewText">
+                Provides learning kits &amp; school supplies for 1 rural child.
+              </div>
+              <button type="button" class="btn btn-amber btn-full open-donate-trigger">
+                Donate Selected Amount &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Success Story -->
+      <section id="success-stories" class="site-section" style="padding-top: 12px;">
+        <div class="container">
+          <div class="story-split reveal">
+            <div class="story-media">
               <img
                 src="https://kishalayfoundation.in/crafts/kishalayFoundation/images/bg_3.jpg"
-                alt="Best Primary Teacher recognition in Sundarban"
+                alt="Best Primary Teacher in Sundarban"
                 loading="lazy"
                 decoding="async"
                 width="540"
@@ -1538,19 +1521,21 @@ img {
                 data-fallback="Kishalay Foundation Success Stories"
               />
             </div>
-            <div class="featured-copy">
-              <span class="featured-eyebrow">Success Stories</span>
+            <div class="story-copy">
+              <span class="section-kicker">Success Stories</span>
               <h2>
-                We started our nominations for YepMe Best Primary Teacher 2016 in Sunderban area. This year we will be honouring a young teacher,
-                who is doing inspiring work in early education in sunderban area!!
+                Celebrating inspiring primary teachers transforming early education across the Sundarbans.
               </h2>
+              <p style="color: var(--muted); margin-bottom: 20px;">
+                Through initiatives like the YepMe Best Primary Teacher award in the Sundarban region, we recognize dedicated educators shaping young futures.
+              </p>
               <a
                 href="https://www.facebook.com/KishalayFoundationNew/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-success-lg"
+                class="btn btn-primary"
               >
-                Check Our Success Stories
+                Read Stories on Facebook &rarr;
               </a>
             </div>
           </div>
@@ -1558,95 +1543,94 @@ img {
       </section>
 
       <!-- Latest News -->
-      <section id="latest-news" class="site-section bg-light">
+      <section id="latest-news" class="site-section section-white">
         <div class="container">
-          <div class="section-header-center reveal">
+          <div class="section-head reveal">
             <span class="section-kicker">Field Updates</span>
-            <h2 class="section-heading">Latest News</h2>
+            <h2>Latest News &amp; Events</h2>
+            <p>Highlights from our education hubs, scholarships, and nutrition drives.</p>
           </div>
 
-          <div class="three-col-grid news-grid">
-            <article class="post-entry reveal">
-              <a href="#latest-news" class="card-img-wrap">
+          <div class="three-col-grid">
+            <article class="card reveal">
+              <div class="card-media">
                 <img
                   src="https://kishalayfoundation.in/crafts/kishalayFoundation/images/img_4.jpg"
                   alt="Education Hub Inauguration at Jhalda in Purulia"
-                  class="img-palette"
                   loading="lazy"
                   decoding="async"
                   width="360"
                   height="240"
                   data-fallback="Education Hub Inauguration"
                 />
-              </a>
-              <div class="card-body-pad">
-                <span class="post-date">January 26, 2022</span>
-                <h3><a href="#latest-news">Education Hub Inauguration</a></h3>
-                <p>
-                  On the Republic Day (26th January) we inaugurated our Education Hub near Kuki Dam area at Jhalda in Purulia.
-                </p>
-                <a href="#contactUs" class="link-underline">Read More &rarr;</a>
+              </div>
+              <div class="card-body">
+                <div>
+                  <span class="card-date">January 26, 2022</span>
+                  <h3>Education Hub Inauguration</h3>
+                  <p>On Republic Day (26th January) we inaugurated our Education Hub near Kuki Dam area at Jhalda in Purulia.</p>
+                </div>
+                <a href="#contactUs" class="card-link">Get Involved &rarr;</a>
               </div>
             </article>
 
-            <article class="post-entry reveal">
-              <a href="#latest-news" class="card-img-wrap">
+            <article class="card reveal">
+              <div class="card-media">
                 <img
                   src="https://kishalayfoundation.in/crafts/kishalayFoundation/images/img_5.jpg"
-                  alt="Scholarship Awards to Meritorious Students in Sundarban"
-                  class="img-palette"
+                  alt="Scholarship Awards in Sundarban"
                   loading="lazy"
                   decoding="async"
                   width="360"
                   height="240"
                   data-fallback="Scholarship Awards"
                 />
-              </a>
-              <div class="card-body-pad">
-                <span class="post-date">January 21, 2022</span>
-                <h3><a href="#latest-news">Scholarship Awards to Meritorious Students</a></h3>
-                <p>
-                  We tried our level best to help some of the poor meritorious students in Sundarban area.
-                </p>
-                <a href="#contactUs" class="link-underline">Read More &rarr;</a>
+              </div>
+              <div class="card-body">
+                <div>
+                  <span class="card-date">January 21, 2022</span>
+                  <h3>Scholarship Awards to Meritorious Students</h3>
+                  <p>Supporting deserving students from low-income families in the Sundarban area to continue their schooling.</p>
+                </div>
+                <a href="#contactUs" class="card-link">Sponsor a Student &rarr;</a>
               </div>
             </article>
 
-            <article class="post-entry reveal">
-              <a href="#latest-news" class="card-img-wrap">
+            <article class="card reveal">
+              <div class="card-media">
                 <img
                   src="https://kishalayfoundation.in/crafts/kishalayFoundation/images/img_6.jpg"
-                  alt="Nutrition Programme at Satjelia Edukids centre"
-                  class="img-palette"
+                  alt="Nutrition Programme at Satjelia"
                   loading="lazy"
                   decoding="async"
                   width="360"
                   height="240"
                   data-fallback="Nutrition Programme at Satjelia"
                 />
-              </a>
-              <div class="card-body-pad">
-                <span class="post-date">January 01, 2022</span>
-                <h3><a href="#latest-news">Nutrition Programme at Satjelia</a></h3>
-                <p>
-                  Nutrition program being organised at our Satjelia Edukids centre in Gosaba block involving 110 children and mother in Sunderban region.
-                </p>
-                <a href="#contactUs" class="link-underline">Read More &rarr;</a>
+              </div>
+              <div class="card-body">
+                <div>
+                  <span class="card-date">January 01, 2022</span>
+                  <h3>Nutrition Programme at Satjelia</h3>
+                  <p>Organised at our Satjelia Edukids centre in Gosaba block involving 110 children and mothers in the Sundarban region.</p>
+                </div>
+                <a href="#donate-impact" class="card-link">Support Nutrition &rarr;</a>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- AEO-Optimized FAQ Accordion -->
+      <!-- Clear FAQ Section (AEO) -->
       <section id="faq" class="site-section">
-        <div class="container faq-container">
-          <div class="section-header-center reveal">
+        <div class="container">
+          <div class="section-head reveal">
             <span class="section-kicker">Quick Answers</span>
-            <h2 class="section-heading">Frequently Asked Questions</h2>
+            <h2>Frequently Asked Questions</h2>
+            <p>Everything you need to know about our work, transparency, and how to help.</p>
           </div>
 
-          <div class="faq-list reveal">
+          <div class="faq-wrap reveal">
             <details class="faq-item" open>
               <summary>What does Kishalay Foundation do?</summary>
               <p>
@@ -1675,58 +1659,55 @@ img {
         </div>
       </section>
 
-      <!-- Contact Us -->
-      <section
-        id="contactUs"
-        class="featured-section contact-section"
-        style="background-image: url('https://kishalayfoundation.in/crafts/kishalayFoundation/images/p5.jpg');"
-      >
-        <div class="featured-overlay"></div>
-        <div class="container featured-content">
-          <div class="featured-grid reveal">
-            <div class="featured-media">
+      <!-- Clean Contact Us Section -->
+      <section id="contactUs" class="site-section section-white">
+        <div class="container">
+          <div class="contact-grid reveal">
+            <div class="contact-photo">
               <img
                 src="https://kishalayfoundation.in/crafts/kishalayFoundation/images/p5.jpg"
-                alt="Contact Kishalay Foundation community team"
+                alt="Kishalay Foundation community outreach"
                 loading="lazy"
                 decoding="async"
                 width="540"
-                height="360"
+                height="405"
                 data-fallback="Kishalay Foundation Community"
               />
             </div>
 
-            <div class="contact-form-wrap">
-              <h2>Contact Us</h2>
+            <div class="contact-card">
+              <span class="section-kicker">Reach Out</span>
+              <h2 style="margin-bottom: 6px;">Contact Us</h2>
+              <p style="color: var(--muted); font-size: 14.5px; margin-bottom: 20px;">
+                Want to volunteer, partner, or sponsor a Learning Hub? Send us a message and our team will reply promptly.
+              </p>
+
               <form id="contactForm">
                 <div class="form-group">
-                  <label for="contactName">Your Name<span class="req">*</span></label>
+                  <label for="contactName">Your Name *</label>
                   <input id="contactName" type="text" placeholder="Enter your name" required />
                 </div>
                 <div class="form-group">
-                  <label for="contactEmail">Email<span class="req">*</span></label>
+                  <label for="contactEmail">Email *</label>
                   <input id="contactEmail" type="email" placeholder="Enter your email" required />
                 </div>
                 <div class="form-group">
-                  <label for="contactPhone">Contact number</label>
-                  <input
-                    id="contactPhone"
-                    type="tel"
-                    maxlength="10"
-                    pattern="\d{10}"
-                    placeholder="10-digit mobile number"
-                  />
+                  <label for="contactPhone">Phone Number (optional)</label>
+                  <input id="contactPhone" type="tel" maxlength="10" pattern="\d{10}" placeholder="10-digit mobile number" />
                 </div>
                 <div class="form-group">
-                  <label for="contactMessage">Message<span class="req">*</span></label>
-                  <textarea id="contactMessage" rows="3" placeholder="Write your message" required></textarea>
+                  <label for="contactMessage">Message *</label>
+                  <textarea id="contactMessage" rows="3" placeholder="How would you like to help?" required></textarea>
                 </div>
-                <button type="submit" class="btn btn-white">Send Message</button>
+                <button type="submit" class="btn btn-primary btn-full">Send Message</button>
               </form>
+
               <div id="contactSuccess" class="contact-success" hidden>
                 <h3>Message Sent!</h3>
-                <p>Thank you for reaching out to Kishalay Foundation. Our team will contact you shortly.</p>
-                <button type="button" class="btn btn-green" id="contactResetBtn">Send another message</button>
+                <p style="color: var(--muted); margin: 8px 0 16px;">
+                  Thank you for reaching out to Kishalay Foundation. Our team will contact you shortly.
+                </p>
+                <button type="button" class="btn btn-soft" id="contactResetBtn">Send another message</button>
               </div>
             </div>
           </div>
@@ -1734,76 +1715,46 @@ img {
       </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Clean 3-Column Footer -->
     <footer id="footer" class="footer">
       <div class="container">
         <div class="footer-grid">
           <div>
-            <h3 class="heading-section">Follow Us On</h3>
+            <h3>Kishalay Foundation</h3>
+            <p style="font-size: 14.5px; margin-bottom: 16px; max-width: 34ch;">
+              A Section 8 non-profit empowering rural communities in West Bengal and Jharkhand through early education, nutrition, and healthcare since 2013.
+            </p>
             <nav class="social-links" aria-label="Social media">
-              <a
-                href="https://www.facebook.com/KishalayFoundationNew/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-              >
-                <img
-                  src="https://kishalayfoundation.in/crafts/kishalayFoundation/images/fb.svg"
-                  alt="Facebook"
-                  width="48"
-                  height="48"
-                  loading="lazy"
-                  data-fallback="FB"
-                />
+              <a href="https://www.facebook.com/KishalayFoundationNew/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <img src="https://kishalayfoundation.in/crafts/kishalayFoundation/images/fb.svg" alt="Facebook" width="40" height="40" loading="lazy" data-fallback="FB" />
               </a>
-              <a
-                href="https://www.instagram.com/kishalayfoundation"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-              >
-                <img
-                  src="https://kishalayfoundation.in/crafts/kishalayFoundation/images/ig.svg"
-                  alt="Instagram"
-                  width="48"
-                  height="48"
-                  loading="lazy"
-                  data-fallback="IG"
-                />
+              <a href="https://www.instagram.com/kishalayfoundation" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <img src="https://kishalayfoundation.in/crafts/kishalayFoundation/images/ig.svg" alt="Instagram" width="40" height="40" loading="lazy" data-fallback="IG" />
               </a>
-              <a
-                href="https://www.linkedin.com/in/kishalay-foundation-79130392/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-              >
-                <img
-                  src="https://kishalayfoundation.in/crafts/kishalayFoundation/images/ld.svg"
-                  alt="LinkedIn"
-                  width="48"
-                  height="48"
-                  loading="lazy"
-                  data-fallback="IN"
-                />
+              <a href="https://www.linkedin.com/in/kishalay-foundation-79130392/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <img src="https://kishalayfoundation.in/crafts/kishalayFoundation/images/ld.svg" alt="LinkedIn" width="40" height="40" loading="lazy" data-fallback="IN" />
               </a>
             </nav>
           </div>
 
           <div>
-            <h3 class="heading-section">Get Connected</h3>
-            <ul class="contact-info-list">
-              <li>
-                <span aria-hidden="true">&#128205;</span>
-                <span>4, Bhowmick Park, Kamrabad, Sonarpur, Kolkata-700150, West Bengal</span>
-              </li>
-              <li>
-                <span aria-hidden="true">&#128222;</span>
-                <span>62906 03947 | 91639 78864</span>
-              </li>
-              <li>
-                <span aria-hidden="true">&#9993;</span>
-                <a href="mailto:kishalayfoundation@gmail.com">kishalayfoundation@gmail.com</a>
-              </li>
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="#about">Who We Are &amp; Team</a></li>
+              <li><a href="#programs">Our Core Pillars</a></li>
+              <li><a href="#donate-impact">How Donations Help</a></li>
+              <li><a href="#latest-news">Latest News</a></li>
+              <li><a href="#faq">Frequently Asked Questions</a></li>
+              <li><a href="#contactUs">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Get Connected</h3>
+            <ul class="footer-links">
+              <li>4, Bhowmick Park, Kamrabad, Sonarpur, Kolkata-700150, West Bengal</li>
+              <li>Phone: 62906 03947 | 91639 78864</li>
+              <li>Email: <a href="mailto:kishalayfoundation@gmail.com">kishalayfoundation@gmail.com</a></li>
             </ul>
           </div>
         </div>
@@ -1814,10 +1765,7 @@ img {
       </div>
     </footer>
 
-    <!-- Back to Top -->
-    <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top" hidden>
-      &uarr;
-    </button>
+    <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top" hidden>&uarr;</button>
 
     <!-- Video Modal -->
     <div class="modal-overlay" id="videoModal" hidden>
@@ -1841,8 +1789,8 @@ img {
         <button type="button" class="modal-close" id="closeDonateBtn" aria-label="Close donate modal">&times;</button>
         <div id="donateFormWrap">
           <h3 id="donateModalTitle">Support Kishalay Foundation</h3>
-          <p class="modal-sub">
-            100% of your donation goes toward ending illiteracy and poverty from the ground up across rural Bengal &amp; Jharkhand.
+          <p style="font-size: 14px; color: var(--muted); margin-top: 6px;">
+            100% of your donation funds early education, child nutrition, and healthcare in rural Bengal &amp; Jharkhand.
           </p>
           <div class="donate-amounts">
             <button type="button" class="amt-btn active" data-amt="500">&#8377;500</button>
@@ -1854,30 +1802,31 @@ img {
             <input type="text" id="donorName" placeholder="Full Name" required />
             <input type="email" id="donorEmail" placeholder="Email Address" required />
             <input type="number" id="donorAmount" value="500" min="100" required />
-            <button type="submit" class="btn btn-green btn-full">Proceed to Donate</button>
+            <button type="submit" class="btn btn-primary btn-full">Proceed to Donate</button>
           </form>
         </div>
         <div id="donateSuccess" class="modal-success" hidden>
           <h3>Thank You for Your Generosity!</h3>
-          <p id="donateSuccessMsg"></p>
-          <button type="button" class="btn btn-green" id="donateDoneBtn">Close</button>
+          <p id="donateSuccessMsg" style="color: var(--muted); margin: 10px 0 18px;"></p>
+          <button type="button" class="btn btn-primary" id="donateDoneBtn">Close</button>
         </div>
       </div>
     </div>
-  <script>
-(function () {
-  const header = document.getElementById('ftco-navbar');
-  const backToTopBtn = document.getElementById('backToTopBtn');
 
-  function handleScroll() {
-    const y = window.scrollY;
-    header.classList.toggle('scrolled', y > 40);
-    if (backToTopBtn) {
-      backToTopBtn.hidden = y < 450;
-    }
-  }
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
+    <script>
+(function () {
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  const mobileToggleBtn = document.getElementById('mobileToggleBtn');
+  const mainNav = document.getElementById('mainNav');
+
+  // Back to top visibility
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (backToTopBtn) backToTopBtn.hidden = window.scrollY < 450;
+    },
+    { passive: true }
+  );
 
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
@@ -1885,25 +1834,12 @@ img {
     });
   }
 
-  // Mobile menu toggle
-  const mobileToggleBtn = document.getElementById('mobileToggleBtn');
-  const mainNav = document.getElementById('mainNav');
+  // Mobile Menu
   mobileToggleBtn.addEventListener('click', () => {
     const isOpen = mainNav.classList.toggle('open');
     mobileToggleBtn.setAttribute('aria-expanded', String(isOpen));
   });
 
-  // Mobile dropdown toggles
-  document.querySelectorAll('.has-dropdown .dropdown-toggle').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (window.innerWidth < 992) {
-        const isOpen = btn.parentElement.classList.toggle('open');
-        btn.setAttribute('aria-expanded', String(isOpen));
-      }
-    });
-  });
-
-  // Close mobile nav on link click
   mainNav.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       mainNav.classList.remove('open');
@@ -1911,78 +1847,108 @@ img {
     });
   });
 
-  // Scroll Reveal Animations (GPU-friendly)
+  // About Us Interactive Tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.tab;
+      tabBtns.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      tabPanels.forEach((p) => {
+        p.hidden = p.id !== targetId;
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+    });
+  });
+
+  // Scroll Reveal Animations
   const revealItems = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
+            obs.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.1 }
     );
-    revealItems.forEach((el) => revealObserver.observe(el));
+    revealItems.forEach((el) => observer.observe(el));
   } else {
     revealItems.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // Smooth Ease-Out Counter (0 -> 9,000)
+  // Counter Animation (0 -> 9,000)
   const counterEl = document.getElementById('counterNumber');
-  let counterStarted = false;
-  function animateCounter() {
-    if (counterStarted || !counterEl) return;
-    counterStarted = true;
+  let counterRan = false;
+  function runCounter() {
+    if (counterRan || !counterEl) return;
+    counterRan = true;
     const target = Number(counterEl.dataset.target) || 9000;
-    const duration = 1400;
+    const duration = 1200;
     const start = performance.now();
-
     function step(now) {
       const t = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - t, 4); // easeOutQuart
+      const eased = 1 - Math.pow(1 - t, 4);
       counterEl.textContent = Math.floor(eased * target).toLocaleString('en-IN');
-      if (t < 1) {
-        requestAnimationFrame(step);
-      } else {
-        counterEl.textContent = target.toLocaleString('en-IN');
-      }
+      if (t < 1) requestAnimationFrame(step);
+      else counterEl.textContent = target.toLocaleString('en-IN');
     }
     requestAnimationFrame(step);
   }
-
   if ('IntersectionObserver' in window && counterEl) {
-    const counterObserver = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          animateCounter();
-          counterObserver.disconnect();
-        }
-      },
-      { threshold: 0.25 }
-    );
-    counterObserver.observe(counterEl);
+    const cObs = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        runCounter();
+        cObs.disconnect();
+      }
+    });
+    cObs.observe(counterEl);
   } else {
-    animateCounter();
+    runCounter();
   }
+
+  // Interactive Donation Impact Selector
+  const impactMap = {
+    500: 'Provides learning kits & school supplies for 1 rural child.',
+    1000: 'Funds nutritious mid-day meals for 10 children in our centers.',
+    2500: 'Supports a village Learning Hub with teaching aids for a month.',
+    5000: 'Sponsors a preventive healthcare & hygiene camp for a rural cluster.',
+  };
+  let selectedDonationAmount = 500;
+  const impactPreviewEl = document.getElementById('impactPreviewText');
+
+  document.querySelectorAll('.impact-amt-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document
+        .querySelectorAll('.impact-amt-btn')
+        .forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedDonationAmount = Number(btn.dataset.amt);
+      if (impactPreviewEl) {
+        impactPreviewEl.textContent =
+          impactMap[selectedDonationAmount] || impactMap[500];
+      }
+    });
+  });
 
   // Video Modal
   const videoModal = document.getElementById('videoModal');
   const youtubeFrame = document.getElementById('youtubeFrame');
-  const videoUrl = 'https://www.youtube.com/embed/ESg1UiRQ9AA?autoplay=1';
-
   document.getElementById('openVideoBtn').addEventListener('click', () => {
-    youtubeFrame.src = videoUrl;
+    youtubeFrame.src = 'https://www.youtube.com/embed/ESg1UiRQ9AA?autoplay=1';
     videoModal.hidden = false;
   });
-
   function closeVideo() {
     videoModal.hidden = true;
     youtubeFrame.src = '';
   }
-
   document.getElementById('closeVideoBtn').addEventListener('click', closeVideo);
   videoModal.addEventListener('click', (e) => {
     if (e.target === videoModal) closeVideo();
@@ -1994,21 +1960,23 @@ img {
   const donateSuccess = document.getElementById('donateSuccess');
   const donorAmountInput = document.getElementById('donorAmount');
 
+  function syncModalAmount(amt) {
+    donorAmountInput.value = amt;
+    document.querySelectorAll('.amt-btn').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.amt) === Number(amt));
+    });
+  }
+
   document.querySelectorAll('.open-donate-trigger').forEach((btn) => {
     btn.addEventListener('click', () => {
+      syncModalAmount(selectedDonationAmount);
       donateModal.hidden = false;
       mainNav.classList.remove('open');
     });
   });
 
   document.querySelectorAll('.amt-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document
-        .querySelectorAll('.amt-btn')
-        .forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      donorAmountInput.value = btn.dataset.amt;
-    });
+    btn.addEventListener('click', () => syncModalAmount(btn.dataset.amt));
   });
 
   function closeDonate() {
@@ -2016,7 +1984,6 @@ img {
     donateSuccess.hidden = true;
     donateFormWrap.hidden = false;
   }
-
   document.getElementById('closeDonateBtn').addEventListener('click', closeDonate);
   document.getElementById('donateDoneBtn').addEventListener('click', closeDonate);
   donateModal.addEventListener('click', (e) => {
@@ -2075,5 +2042,5 @@ img {
 })();
 
 </script>
-</body>
+  </body>
 </html>
