@@ -1054,3 +1054,182 @@ button, input, textarea {
   padding: 16px;
   text-align: center;
 }
+
+/* =========================================================
+   Interactive 10-Initiative Radial Wheel Component
+   ========================================================= */
+.wheel-section {
+  background: linear-gradient(180deg, var(--bg) 0%, #ffffff 100%);
+  padding: 72px 0;
+  overflow: visible;
+}
+
+.wheel-stage {
+  position: relative;
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.wheel-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  user-select: none;
+}
+
+@keyframes wheelSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wheelCounterCCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.wheel-ring {
+  transform-origin: 0px 0px;
+  animation: wheelSpinCW 36s linear infinite;
+}
+
+.wheel-label-spin {
+  transform-origin: 0px 0px;
+  animation: wheelCounterCCW 36s linear infinite;
+}
+
+/* Pause rotation when user hovers or focuses any segment */
+.wheel-stage.is-paused .wheel-ring,
+.wheel-stage.is-paused .wheel-label-spin {
+  animation-play-state: paused;
+}
+
+.wheel-petal {
+  cursor: pointer;
+  transform-origin: 0px 0px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease,
+    filter 0.25s ease;
+  outline: none;
+}
+
+/* Dim non-hovered segments when one is active */
+.wheel-stage.is-paused .wheel-petal {
+  opacity: 0.75;
+}
+
+.wheel-stage.is-paused .wheel-petal.is-active,
+.wheel-petal:hover,
+.wheel-petal:focus-visible {
+  opacity: 1 !important;
+  transform: scale(1.12);
+  filter: drop-shadow(0 14px 24px rgba(15, 23, 42, 0.28));
+}
+
+.wheel-petal:active {
+  transform: scale(1.16);
+}
+
+.wheel-petal-text {
+  fill: #ffffff;
+  font-family: "Dosis", "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.wheel-hub {
+  pointer-events: none;
+}
+
+.wheel-hub-title {
+  fill: #c81010;
+  font-family: "Dosis", "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+}
+
+.wheel-hub-sub {
+  fill: #e6b800;
+  font-family: "Dosis", "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+}
+
+.wheel-hint {
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--subtle);
+  margin-top: 12px;
+}
+
+/* Initiative Modal Enhancements */
+.initiative-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.initiative-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.initiative-stat-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.initiative-stat-box strong {
+  display: block;
+  font-family: "Dosis", sans-serif;
+  font-size: 22px;
+  color: #0f172a;
+}
+
+.initiative-stat-box span {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .wheel-stage {
+    padding: 4px;
+  }
+  .wheel-petal-text {
+    font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel-ring,
+  .wheel-label-spin {
+    animation: none !important;
+  }
+}

@@ -224,3 +224,318 @@
     });
   });
 })();
+
+/* =========================================================
+   Interactive 10-Initiative Radial Wheel Component
+   ========================================================= */
+(function initRadialWheel() {
+  const wheelRing = document.getElementById('wheelRing');
+  const wheelStage = document.getElementById('wheelStage');
+  if (!wheelRing || !wheelStage) return;
+
+  /**
+   * Editable JSON/Array of all 10 Kishalay Foundation initiatives.
+   * Update titles, descriptions, stats, or `url` targets here.
+   */
+  const WHEEL_INITIATIVES = [
+    {
+      id: 'organic-farming',
+      label: ['ORGANIC', 'FARMING'],
+      title: 'Organic Farming',
+      color: '#F59200',
+      description:
+        'Training smallholder farmers in the Sundarbans and Purulia in chemical-free, sustainable agriculture to restore soil health and boost family incomes.',
+      stats: [
+        { value: '1,200+', label: 'Farmers Trained' },
+        { value: '35+ Villages', label: 'Active Clusters' },
+      ],
+      url: '#about',
+    },
+    {
+      id: 'menstrual-healthcare',
+      label: ['MENSTRUAL', 'HEALTHCARE'],
+      title: 'Menstrual Healthcare',
+      color: '#E0C923',
+      description:
+        'Conducting menstrual hygiene awareness workshops and distributing eco-friendly sanitary pads to adolescent girls and women across rural Bengal.',
+      stats: [
+        { value: '4,500+', label: 'Women Reached' },
+        { value: '60+ Camps', label: 'Awareness Drives' },
+      ],
+      url: '#programs',
+    },
+    {
+      id: 'mangrove-plantation',
+      label: ['MANGROVE', 'PLANTATION'],
+      title: 'Mangrove Plantation',
+      color: '#8DC63F',
+      description:
+        'Protecting vulnerable Sundarban riverbanks from cyclones and erosion through community-led mangrove sapling nurseries and coastal restoration.',
+      stats: [
+        { value: '50,000+', label: 'Saplings Planted' },
+        { value: 'Gosaba & Godkhali', label: 'Coastal Zones' },
+      ],
+      url: '#about',
+    },
+    {
+      id: 'early-education',
+      label: ['EARLY', 'EDUCATION'],
+      title: 'Early Education',
+      color: '#2AB39A',
+      description:
+        'Partnering with government primary schools and running joyful community learning hubs so no rural child is deprived of foundational literacy.',
+      stats: [
+        { value: '9,000+', label: 'Children Reached' },
+        { value: '48 Centers', label: 'Learning Hubs' },
+      ],
+      url: '#programs',
+    },
+    {
+      id: 'rain-water-harvesting',
+      label: ['RAIN WATER', 'HARVESTING'],
+      title: 'Rain Water Harvesting',
+      color: '#00A5CE',
+      description:
+        'Building community rainwater harvesting tanks and pond filtration systems to ensure safe drinking and irrigation water in salinity-affected islands.',
+      stats: [
+        { value: '24+ Units', label: 'Water Systems' },
+        { value: 'Year-Round', label: 'Clean Access' },
+      ],
+      url: '#about',
+    },
+    {
+      id: 'child-nutrition',
+      label: ['CHILD', 'NUTRITION'],
+      title: 'Child Nutrition',
+      color: '#007B8A',
+      description:
+        'Providing daily nutritious meals and growth monitoring at our Edukids centers—because we believe one cannot learn on an empty stomach.',
+      stats: [
+        { value: '110+ Daily', label: 'Satjelia Meals' },
+        { value: 'Zero Hunger', label: 'Classroom Goal' },
+      ],
+      url: '#donate-impact',
+    },
+    {
+      id: 'health-clinic',
+      label: ['HEALTH', 'CLINIC'],
+      title: 'Health Clinic',
+      color: '#5D5D5D',
+      description:
+        'Operating mobile preventive healthcare checkups, maternal wellness camps, and essential medicine support in remote, underserved blocks.',
+      stats: [
+        { value: '3,800+', label: 'Checkups Done' },
+        { value: '12+ Doctors', label: 'Volunteer Network' },
+      ],
+      url: '#programs',
+    },
+    {
+      id: 'women-empowerment',
+      label: ['WOMEN', 'EMPOWERMENT'],
+      title: 'Women Empowerment',
+      color: '#A81E73',
+      description:
+        'Supporting rural women self-help groups with tailoring, handicrafts, financial literacy, and leadership roles in village development.',
+      stats: [
+        { value: '850+', label: 'Women Empowered' },
+        { value: '25+ SHGs', label: 'Active Groups' },
+      ],
+      url: '#about',
+    },
+    {
+      id: 'skill-development',
+      label: ['SKILL', 'DEVELOPMENT'],
+      title: 'Skill Development',
+      color: '#D92323',
+      description:
+        'Bridging the rural-urban divide with vocational training, digital literacy, and youth mentorship programs for sustainable employment.',
+      stats: [
+        { value: '1,500+', label: 'Youth Skilled' },
+        { value: 'IT & Crafts', label: 'Training Tracks' },
+      ],
+      url: '#about',
+    },
+    {
+      id: 'livelihood-support',
+      label: ['LIVELIHOOD', 'SUPPORT'],
+      title: 'Livelihood Support',
+      color: '#F04E2E',
+      description:
+        'Distributing fruit saplings, small-scale livestock, and disaster-recovery kits so vulnerable families can rebuild resilient livelihoods.',
+      stats: [
+        { value: '2,200+', label: 'Families Supported' },
+        { value: '6+ Districts', label: 'Bengal & Jharkhand' },
+      ],
+      url: '#contactUs',
+    },
+  ];
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const total = WHEEL_INITIATIVES.length;
+  const stepDeg = 360 / total; // 36 deg per segment
+
+  // Geometry for rounded, tapered petal connecting to center hub via a narrow neck
+  const rInner = 82;
+  const rOuter = 282;
+  const rCorner = 24;
+  const halfNeckDeg = 6.2;
+  const halfOuterDeg = 14.8;
+
+  function polar(r, deg) {
+    const rad = ((deg - 90) * Math.PI) / 180;
+    return { x: r * Math.cos(rad), y: r * Math.sin(rad) };
+  }
+
+  function buildPetalPath(centerDeg) {
+    const a1 = centerDeg - halfNeckDeg;
+    const a2 = centerDeg + halfNeckDeg;
+    const b1 = centerDeg - halfOuterDeg;
+    const b2 = centerDeg + halfOuterDeg;
+
+    const pInnerLeft = polar(rInner, a1);
+    const pInnerRight = polar(rInner, a2);
+    const pNeckCtrlL = polar(rInner + 48, centerDeg - halfNeckDeg * 1.15);
+    const pNeckCtrlR = polar(rInner + 48, centerDeg + halfNeckDeg * 1.15);
+    const pOuterLeftPre = polar(rOuter - rCorner, b1);
+    const pOuterRightPre = polar(rOuter - rCorner, b2);
+    const pOuterCtrlL = polar(rOuter + 8, b1 + 3);
+    const pOuterCtrlR = polar(rOuter + 8, b2 - 3);
+    const pOuterMid = polar(rOuter + 10, centerDeg);
+
+    return [
+      `M ${pInnerLeft.x.toFixed(2)} ${pInnerLeft.y.toFixed(2)}`,
+      `Q ${pNeckCtrlL.x.toFixed(2)} ${pNeckCtrlL.y.toFixed(2)} ${pOuterLeftPre.x.toFixed(2)} ${pOuterLeftPre.y.toFixed(2)}`,
+      `Q ${pOuterCtrlL.x.toFixed(2)} ${pOuterCtrlL.y.toFixed(2)} ${pOuterMid.x.toFixed(2)} ${pOuterMid.y.toFixed(2)}`,
+      `Q ${pOuterCtrlR.x.toFixed(2)} ${pOuterCtrlR.y.toFixed(2)} ${pOuterRightPre.x.toFixed(2)} ${pOuterRightPre.y.toFixed(2)}`,
+      `Q ${pNeckCtrlR.x.toFixed(2)} ${pNeckCtrlR.y.toFixed(2)} ${pInnerRight.x.toFixed(2)} ${pInnerRight.y.toFixed(2)}`,
+      `A ${rInner} ${rInner} 0 0 0 ${pInnerLeft.x.toFixed(2)} ${pInnerLeft.y.toFixed(2)}`,
+      'Z',
+    ].join(' ');
+  }
+
+  WHEEL_INITIATIVES.forEach((item, index) => {
+    const angle = index * stepDeg;
+    const g = document.createElementNS(SVG_NS, 'g');
+    g.setAttribute('class', 'wheel-petal');
+    g.setAttribute('tabindex', '0');
+    g.setAttribute('role', 'button');
+    g.setAttribute('aria-label', `${item.title} — click to view details`);
+    g.dataset.id = item.id;
+
+    // Petal shape
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', buildPetalPath(angle));
+    path.setAttribute('fill', item.color);
+    path.setAttribute('filter', 'url(#petalInnerShadow)');
+    g.appendChild(path);
+
+    // Label group positioned at petal center; counter-rotates to stay upright
+    const labelPos = polar(196, angle);
+    const labelAnchor = document.createElementNS(SVG_NS, 'g');
+    labelAnchor.setAttribute(
+      'transform',
+      `translate(${labelPos.x.toFixed(2)}, ${labelPos.y.toFixed(2)})`
+    );
+
+    const initialOffset = document.createElementNS(SVG_NS, 'g');
+    initialOffset.setAttribute('transform', `rotate(${-angle})`);
+
+    const counterSpin = document.createElementNS(SVG_NS, 'g');
+    counterSpin.setAttribute('class', 'wheel-label-spin');
+
+    const text = document.createElementNS(SVG_NS, 'text');
+    text.setAttribute('class', 'wheel-petal-text');
+    text.setAttribute('x', '0');
+    text.setAttribute('y', item.label.length > 1 ? '-4' : '4');
+
+    item.label.forEach((line, lineIdx) => {
+      const tspan = document.createElementNS(SVG_NS, 'tspan');
+      tspan.setAttribute('x', '0');
+      tspan.setAttribute('dy', lineIdx === 0 ? '0' : '15');
+      tspan.textContent = line;
+      text.appendChild(tspan);
+    });
+
+    counterSpin.appendChild(text);
+    initialOffset.appendChild(counterSpin);
+    labelAnchor.appendChild(initialOffset);
+    g.appendChild(labelAnchor);
+
+    // Hover & focus pause/zoom behavior
+    const activate = () => {
+      wheelStage.classList.add('is-paused');
+      g.classList.add('is-active');
+    };
+    const deactivate = () => {
+      wheelStage.classList.remove('is-paused');
+      g.classList.remove('is-active');
+    };
+
+    g.addEventListener('mouseenter', activate);
+    g.addEventListener('mouseleave', deactivate);
+    g.addEventListener('focus', activate);
+    g.addEventListener('blur', deactivate);
+
+    // Click action -> open Initiative Detail Modal
+    // To redirect instead, replace `openInitiativeModal(item)` with:
+    // window.location.href = item.url;
+    const handleSelect = () => openInitiativeModal(item);
+    g.addEventListener('click', handleSelect);
+    g.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleSelect();
+      }
+    });
+
+    wheelRing.appendChild(g);
+  });
+
+  // Initiative Detail Modal logic
+  const initModal = document.getElementById('initiativeModal');
+  const closeInitBtn = document.getElementById('closeInitiativeBtn');
+  const initLearnMore = document.getElementById('initiativeLearnMore');
+
+  function openInitiativeModal(item) {
+    if (!initModal) return;
+    const badge = document.getElementById('initiativeBadge');
+    badge.textContent = 'Kishalay Initiative';
+    badge.style.backgroundColor = item.color;
+
+    document.getElementById('initiativeTitle').textContent = item.title;
+    document.getElementById('initiativeDesc').textContent = item.description;
+    document.getElementById('initiativeStats').innerHTML = item.stats
+      .map(
+        (s) => `
+      <div class="initiative-stat-box">
+        <strong>${s.value}</strong>
+        <span>${s.label}</span>
+      </div>`
+      )
+      .join('');
+
+    initLearnMore.href = item.url;
+    initModal.hidden = false;
+  }
+
+  function closeInitiativeModal() {
+    if (initModal) initModal.hidden = true;
+  }
+
+  if (closeInitBtn) {
+    closeInitBtn.addEventListener('click', closeInitiativeModal);
+  }
+  if (initLearnMore) {
+    initLearnMore.addEventListener('click', closeInitiativeModal);
+  }
+  if (initModal) {
+    initModal.addEventListener('click', (e) => {
+      if (e.target === initModal) closeInitiativeModal();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && initModal && !initModal.hidden) {
+      closeInitiativeModal();
+    }
+  });
+})();
