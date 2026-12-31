@@ -271,21 +271,73 @@ button, input, textarea {
   background: var(--emerald-soft);
 }
 
-/* Hero Section */
+/* Hero Section & 4-Image Slideshow */
 .hero-banner {
   position: relative;
   min-height: 540px;
-  background-size: cover;
-  background-position: center;
   display: flex;
   align-items: center;
   padding: 72px 0 96px;
+  overflow: hidden;
+  background-color: #0f172a;
+}
+
+.hero-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 1.1s ease-in-out, transform 6s ease-out;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, rgba(15, 23, 42, 0.84) 0%, rgba(20, 83, 45, 0.68) 100%);
+  z-index: 1;
+  background: linear-gradient(100deg, rgba(15, 23, 42, 0.82) 0%, rgba(20, 83, 45, 0.65) 100%);
+}
+
+.hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.hero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.hero-dot.is-active {
+  width: 28px;
+  background: var(--amber);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    transition: none;
+    transform: none;
+  }
 }
 
 .hero-content {

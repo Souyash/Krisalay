@@ -3,6 +3,40 @@
   const mobileToggleBtn = document.getElementById('mobileToggleBtn');
   const mainNav = document.getElementById('mainNav');
 
+  // Hero 4-Image Slideshow
+  const heroSlides = document.querySelectorAll('.hero-slide');
+  const heroDots = document.querySelectorAll('.hero-dot');
+  if (heroSlides.length > 0) {
+    let activeSlide = 0;
+    let slideTimer = null;
+    const reducedMotion =
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function goToSlide(idx) {
+      heroSlides[activeSlide].classList.remove('is-active');
+      if (heroDots[activeSlide]) heroDots[activeSlide].classList.remove('is-active');
+      activeSlide = (idx + heroSlides.length) % heroSlides.length;
+      heroSlides[activeSlide].classList.add('is-active');
+      if (heroDots[activeSlide]) heroDots[activeSlide].classList.add('is-active');
+    }
+
+    function startSlideshow() {
+      if (reducedMotion) return;
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => goToSlide(activeSlide + 1), 4500);
+    }
+
+    heroDots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        goToSlide(idx);
+        startSlideshow();
+      });
+    });
+
+    startSlideshow();
+  }
+
   // Back to top visibility
   window.addEventListener(
     'scroll',
