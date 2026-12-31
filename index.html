@@ -1102,12 +1102,12 @@ button, input, textarea {
    ========================================================= */
 .wheel-section {
   background: linear-gradient(180deg, var(--bg) 0%, #ffffff 100%);
-  padding: 56px 0 32px;
+  padding: 48px 0 32px;
   overflow: visible;
 }
 
 .wheel-scroll-track {
-  min-height: 170vh;
+  min-height: 135vh;
   position: relative;
   overflow: visible;
 }
@@ -1119,21 +1119,21 @@ button, input, textarea {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 36px 0;
+  padding: 24px 0;
   overflow: visible;
 }
 
 .wheel-stage {
   position: relative;
-  max-width: 680px;
+  max-width: 820px;
   width: 100%;
   margin: 0 auto;
-  padding: 28px;
+  padding: 12px;
   overflow: visible;
 }
 
 .wheel-zoom-layer {
-  transform: scale(var(--wheel-scroll-scale, 0.92));
+  transform: scale(var(--wheel-scroll-scale, 0.96));
   transform-origin: center center;
   will-change: transform;
   overflow: visible;
@@ -1145,40 +1145,6 @@ button, input, textarea {
   display: block;
   overflow: visible;
   user-select: none;
-}
-
-@keyframes wheelSpinCW {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes wheelCounterCCW {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(-360deg);
-  }
-}
-
-.wheel-ring {
-  transform-origin: 0px 0px;
-  animation: wheelSpinCW 36s linear infinite;
-}
-
-.wheel-label-spin {
-  transform-origin: 0px 0px;
-  animation: wheelCounterCCW 36s linear infinite;
-}
-
-/* Pause rotation when user hovers or focuses any segment */
-.wheel-stage.is-paused .wheel-ring,
-.wheel-stage.is-paused .wheel-label-spin {
-  animation-play-state: paused;
 }
 
 .wheel-petal {
@@ -1211,7 +1177,7 @@ button, input, textarea {
   fill: #ffffff;
   font-family: "Dosis", "Plus Jakarta Sans", sans-serif;
   font-weight: 700;
-  font-size: 13.5px;
+  font-size: 14.5px;
   letter-spacing: 0.04em;
   text-anchor: middle;
   pointer-events: none;
@@ -1225,7 +1191,7 @@ button, input, textarea {
   fill: #c81010;
   font-family: "Dosis", "Plus Jakarta Sans", sans-serif;
   font-weight: 800;
-  font-size: 31px;
+  font-size: 34px;
   letter-spacing: 0.04em;
   text-anchor: middle;
 }
@@ -1234,7 +1200,7 @@ button, input, textarea {
   fill: #e6b800;
   font-family: "Dosis", "Plus Jakarta Sans", sans-serif;
   font-weight: 800;
-  font-size: 20px;
+  font-size: 22px;
   letter-spacing: 0.08em;
   text-anchor: middle;
 }
@@ -1624,7 +1590,7 @@ button, input, textarea {
                 <div class="wheel-zoom-layer" id="wheelZoomLayer">
                   <svg
                     class="wheel-svg"
-                    viewBox="-400 -400 800 800"
+                    viewBox="-355 -355 710 710"
                     role="region"
                     aria-label="Kishalay Foundation 10 Initiatives Interactive Wheel"
                   >
@@ -1644,9 +1610,9 @@ button, input, textarea {
 
                     <!-- Bigger Stationary Center Hub (~37% of total diameter) -->
                     <g class="wheel-hub" filter="url(#hubShadow)">
-                      <circle cx="0" cy="0" r="112" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+                      <circle cx="0" cy="0" r="115" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
                       <text class="wheel-hub-title" x="0" y="-4">KISHALAY</text>
-                      <text class="wheel-hub-sub" x="0" y="24">FOUNDATION</text>
+                      <text class="wheel-hub-sub" x="0" y="25">FOUNDATION</text>
                     </g>
                   </svg>
                 </div>
@@ -1674,7 +1640,7 @@ button, input, textarea {
                 <div class="wheel-zoom-layer" id="wheelZoomLayer">
                   <svg
                     class="wheel-svg"
-                    viewBox="-400 -400 800 800"
+                    viewBox="-355 -355 710 710"
                     role="region"
                     aria-label="Kishalay Foundation 10 Initiatives Interactive Wheel"
                   >
@@ -1694,9 +1660,9 @@ button, input, textarea {
 
                     <!-- Bigger Stationary Center Hub (~37% of total diameter) -->
                     <g class="wheel-hub" filter="url(#hubShadow)">
-                      <circle cx="0" cy="0" r="112" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+                      <circle cx="0" cy="0" r="115" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
                       <text class="wheel-hub-title" x="0" y="-4">KISHALAY</text>
-                      <text class="wheel-hub-sub" x="0" y="24">FOUNDATION</text>
+                      <text class="wheel-hub-sub" x="0" y="25">FOUNDATION</text>
                     </g>
                   </svg>
                 </div>
@@ -2527,11 +2493,10 @@ button, input, textarea {
   const total = WHEEL_INITIATIVES.length;
   const stepDeg = 360 / total; // 36 deg per segment
 
-  // Exact geometry matching the reference diagram:
-  // Circular-arc outer wedge + stepped narrow neck with darker collar
-  const rInner = 104;
-  const rShoulder = 142;
-  const rOuter = 296;
+  // Exact geometry matching the reference diagram (larger, bold proportions)
+  const rInner = 106;
+  const rShoulder = 146;
+  const rOuter = 308;
   const halfWedgeDeg = 14.2; // 28.4 deg wedge -> crisp 7.6 deg white gap between wedges
   const halfNeckDeg = 5.4;   // Narrow neck connecting into the white center hub
 
@@ -2585,6 +2550,8 @@ button, input, textarea {
     ].join(' ');
   }
 
+  const labelGroups = [];
+
   WHEEL_INITIATIVES.forEach((item, index) => {
     const angle = index * stepDeg;
     const g = document.createElementNS(SVG_NS, 'g');
@@ -2608,19 +2575,17 @@ button, input, textarea {
     collar.setAttribute('pointer-events', 'none');
     g.appendChild(collar);
 
-    // Label group positioned at wedge center; counter-rotates to stay upright
-    const labelPos = polar(222, angle);
+    // Label group positioned at wedge center; rAF loop keeps it 100% upright
+    const labelPos = polar(228, angle);
     const labelAnchor = document.createElementNS(SVG_NS, 'g');
     labelAnchor.setAttribute(
       'transform',
       `translate(${labelPos.x.toFixed(2)}, ${labelPos.y.toFixed(2)})`
     );
 
-    const initialOffset = document.createElementNS(SVG_NS, 'g');
-    initialOffset.setAttribute('transform', `rotate(${-angle})`);
-
-    const counterSpin = document.createElementNS(SVG_NS, 'g');
-    counterSpin.setAttribute('class', 'wheel-label-spin');
+    const uprightGroup = document.createElementNS(SVG_NS, 'g');
+    uprightGroup.setAttribute('transform', `rotate(${-angle})`);
+    labelGroups.push({ el: uprightGroup, baseAngle: angle });
 
     const text = document.createElementNS(SVG_NS, 'text');
     text.setAttribute('class', 'wheel-petal-text');
@@ -2630,22 +2595,23 @@ button, input, textarea {
     item.label.forEach((line, lineIdx) => {
       const tspan = document.createElementNS(SVG_NS, 'tspan');
       tspan.setAttribute('x', '0');
-      tspan.setAttribute('dy', lineIdx === 0 ? '0' : '15');
+      tspan.setAttribute('dy', lineIdx === 0 ? '0' : '16');
       tspan.textContent = line;
       text.appendChild(tspan);
     });
 
-    counterSpin.appendChild(text);
-    initialOffset.appendChild(counterSpin);
-    labelAnchor.appendChild(initialOffset);
+    uprightGroup.appendChild(text);
+    labelAnchor.appendChild(uprightGroup);
     g.appendChild(labelAnchor);
 
     // Hover & focus pause/zoom behavior
     const activate = () => {
+      isPaused = true;
       wheelStage.classList.add('is-paused');
       g.classList.add('is-active');
     };
     const deactivate = () => {
+      isPaused = false;
       wheelStage.classList.remove('is-paused');
       g.classList.remove('is-active');
     };
@@ -2718,12 +2684,41 @@ button, input, textarea {
     }
   });
 
-  // Scroll-Linked Zoom Driver (0.92 entering -> 1.22 center -> 0.96 leaving)
-  const scrollTrack = document.getElementById('wheelScrollTrack');
-  const zoomLayer = document.getElementById('wheelZoomLayer');
+  // Unified requestAnimationFrame Rotation + Upright Text + Scroll Zoom
   const prefersReduced =
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let isPaused = false;
+  let currentAngle = 0;
+  let lastTime = performance.now();
+  const degPerSec = 10; // 36 seconds per full 360-degree clockwise revolution
+
+  function tickWheel(now) {
+    const dt = Math.min((now - lastTime) / 1000, 0.1);
+    lastTime = now;
+
+    if (!isPaused && !prefersReduced) {
+      currentAngle = (currentAngle + degPerSec * dt) % 360;
+      wheelRing.setAttribute('transform', `rotate(${currentAngle.toFixed(3)})`);
+      for (let i = 0; i < labelGroups.length; i++) {
+        const lg = labelGroups[i];
+        lg.el.setAttribute(
+          'transform',
+          `rotate(${(-(currentAngle + lg.baseAngle)).toFixed(3)})`
+        );
+      }
+    }
+    requestAnimationFrame(tickWheel);
+  }
+
+  if (!prefersReduced) {
+    requestAnimationFrame(tickWheel);
+  }
+
+  // Scroll-Linked Zoom Driver (0.95 entering -> 1.15 center -> 0.95 leaving)
+  const scrollTrack = document.getElementById('wheelScrollTrack');
+  const zoomLayer = document.getElementById('wheelZoomLayer');
 
   if (scrollTrack && zoomLayer && !prefersReduced) {
     let ticking = false;
@@ -2735,12 +2730,10 @@ button, input, textarea {
         zoomLayer.style.setProperty('--wheel-scroll-scale', '1');
         return;
       }
-      // Progress 0 at top of track, 1 at bottom of track
       const raw = -rect.top / totalScrollable;
       const progress = Math.max(0, Math.min(1, raw));
-      // Bell curve peaking at progress = 0.5 (1.22) and starting at 0.92
       const peakCurve = Math.sin(progress * Math.PI);
-      const scale = 0.92 + peakCurve * 0.3; // 0.92 -> 1.22 -> 0.92
+      const scale = 0.95 + peakCurve * 0.2; // 0.95 -> 1.15 -> 0.95
       zoomLayer.style.setProperty('--wheel-scroll-scale', scale.toFixed(3));
     }
 

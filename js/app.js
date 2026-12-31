@@ -374,11 +374,10 @@
   const total = WHEEL_INITIATIVES.length;
   const stepDeg = 360 / total; // 36 deg per segment
 
-  // Exact geometry matching the reference diagram:
-  // Circular-arc outer wedge + stepped narrow neck with darker collar
-  const rInner = 104;
-  const rShoulder = 142;
-  const rOuter = 296;
+  // Exact geometry matching the reference diagram (larger, bold proportions)
+  const rInner = 106;
+  const rShoulder = 146;
+  const rOuter = 308;
   const halfWedgeDeg = 14.2; // 28.4 deg wedge -> crisp 7.6 deg white gap between wedges
   const halfNeckDeg = 5.4;   // Narrow neck connecting into the white center hub
 
@@ -432,6 +431,8 @@
     ].join(' ');
   }
 
+  const labelGroups = [];
+
   WHEEL_INITIATIVES.forEach((item, index) => {
     const angle = index * stepDeg;
     const g = document.createElementNS(SVG_NS, 'g');
@@ -455,19 +456,17 @@
     collar.setAttribute('pointer-events', 'none');
     g.appendChild(collar);
 
-    // Label group positioned at wedge center; counter-rotates to stay upright
-    const labelPos = polar(222, angle);
+    // Label group positioned at wedge center; rAF loop keeps it 100% upright
+    const labelPos = polar(228, angle);
     const labelAnchor = document.createElementNS(SVG_NS, 'g');
     labelAnchor.setAttribute(
       'transform',
       `translate(${labelPos.x.toFixed(2)}, ${labelPos.y.toFixed(2)})`
     );
 
-    const initialOffset = document.createElementNS(SVG_NS, 'g');
-    initialOffset.setAttribute('transform', `rotate(${-angle})`);
-
-    const counterSpin = document.createElementNS(SVG_NS, 'g');
-    counterSpin.setAttribute('class', 'wheel-label-spin');
+    const uprightGroup = document.createElementNS(SVG_NS, 'g');
+    uprightGroup.setAttribute('transform', `rotate(${-angle})`);
+    labelGroups.push({ el: uprightGroup, baseAngle: angle });
 
     const text = document.createElementNS(SVG_NS, 'text');
     text.setAttribute('class', 'wheel-petal-text');
@@ -477,22 +476,23 @@
     item.label.forEach((line, lineIdx) => {
       const tspan = document.createElementNS(SVG_NS, 'tspan');
       tspan.setAttribute('x', '0');
-      tspan.setAttribute('dy', lineIdx === 0 ? '0' : '15');
+      tspan.setAttribute('dy', lineIdx === 0 ? '0' : '16');
       tspan.textContent = line;
       text.appendChild(tspan);
     });
 
-    counterSpin.appendChild(text);
-    initialOffset.appendChild(counterSpin);
-    labelAnchor.appendChild(initialOffset);
+    uprightGroup.appendChild(text);
+    labelAnchor.appendChild(uprightGroup);
     g.appendChild(labelAnchor);
 
     // Hover & focus pause/zoom behavior
     const activate = () => {
+      isPaused = true;
       wheelStage.classList.add('is-paused');
       g.classList.add('is-active');
     };
     const deactivate = () => {
+      isPaused = false;
       wheelStage.classList.remove('is-paused');
       g.classList.remove('is-active');
     };
@@ -565,12 +565,41 @@
     }
   });
 
-  // Scroll-Linked Zoom Driver (0.92 entering -> 1.22 center -> 0.96 leaving)
-  const scrollTrack = document.getElementById('wheelScrollTrack');
-  const zoomLayer = document.getElementById('wheelZoomLayer');
+  // Unified requestAnimationFrame Rotation + Upright Text + Scroll Zoom
   const prefersReduced =
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let isPaused = false;
+  let currentAngle = 0;
+  let lastTime = performance.now();
+  const degPerSec = 10; // 36 seconds per full 360-degree clockwise revolution
+
+  function tickWheel(now) {
+    const dt = Math.min((now - lastTime) / 1000, 0.1);
+    lastTime = now;
+
+    if (!isPaused && !prefersReduced) {
+      currentAngle = (currentAngle + degPerSec * dt) % 360;
+      wheelRing.setAttribute('transform', `rotate(${currentAngle.toFixed(3)})`);
+      for (let i = 0; i < labelGroups.length; i++) {
+        const lg = labelGroups[i];
+        lg.el.setAttribute(
+          'transform',
+          `rotate(${(-(currentAngle + lg.baseAngle)).toFixed(3)})`
+        );
+      }
+    }
+    requestAnimationFrame(tickWheel);
+  }
+
+  if (!prefersReduced) {
+    requestAnimationFrame(tickWheel);
+  }
+
+  // Scroll-Linked Zoom Driver (0.95 entering -> 1.15 center -> 0.95 leaving)
+  const scrollTrack = document.getElementById('wheelScrollTrack');
+  const zoomLayer = document.getElementById('wheelZoomLayer');
 
   if (scrollTrack && zoomLayer && !prefersReduced) {
     let ticking = false;
@@ -582,12 +611,10 @@
         zoomLayer.style.setProperty('--wheel-scroll-scale', '1');
         return;
       }
-      // Progress 0 at top of track, 1 at bottom of track
       const raw = -rect.top / totalScrollable;
       const progress = Math.max(0, Math.min(1, raw));
-      // Bell curve peaking at progress = 0.5 (1.22) and starting at 0.92
       const peakCurve = Math.sin(progress * Math.PI);
-      const scale = 0.92 + peakCurve * 0.3; // 0.92 -> 1.22 -> 0.92
+      const scale = 0.95 + peakCurve * 0.2; // 0.95 -> 1.15 -> 0.95
       zoomLayer.style.setProperty('--wheel-scroll-scale', scale.toFixed(3));
     }
 
