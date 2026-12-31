@@ -374,12 +374,12 @@
   const total = WHEEL_INITIATIVES.length;
   const stepDeg = 360 / total; // 36 deg per segment
 
-  // Geometry for rounded, tapered petal connecting to center hub via a narrow neck
-  const rInner = 82;
-  const rOuter = 282;
-  const rCorner = 24;
-  const halfNeckDeg = 6.2;
-  const halfOuterDeg = 14.8;
+  // Geometry for bigger center hub (rHub=105 -> ~34% of total diameter) & fuller outer petals
+  const rInner = 98;
+  const rOuter = 305;
+  const rCorner = 26;
+  const halfNeckDeg = 6.0;
+  const halfOuterDeg = 14.5;
 
   function polar(r, deg) {
     const rad = ((deg - 90) * Math.PI) / 180;
@@ -430,7 +430,7 @@
     g.appendChild(path);
 
     // Label group positioned at petal center; counter-rotates to stay upright
-    const labelPos = polar(196, angle);
+    const labelPos = polar(216, angle);
     const labelAnchor = document.createElementNS(SVG_NS, 'g');
     labelAnchor.setAttribute(
       'transform',
@@ -538,4 +538,43 @@
       closeInitiativeModal();
     }
   });
+
+  // Scroll-Linked Zoom Driver (0.92 entering -> 1.22 center -> 0.96 leaving)
+  const scrollTrack = document.getElementById('wheelScrollTrack');
+  const zoomLayer = document.getElementById('wheelZoomLayer');
+  const prefersReduced =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (scrollTrack && zoomLayer && !prefersReduced) {
+    let ticking = false;
+    function updateScrollZoom() {
+      ticking = false;
+      const rect = scrollTrack.getBoundingClientRect();
+      const totalScrollable = rect.height - window.innerHeight;
+      if (totalScrollable <= 0) {
+        zoomLayer.style.setProperty('--wheel-scroll-scale', '1');
+        return;
+      }
+      // Progress 0 at top of track, 1 at bottom of track
+      const raw = -rect.top / totalScrollable;
+      const progress = Math.max(0, Math.min(1, raw));
+      // Bell curve peaking at progress = 0.5 (1.22) and starting at 0.92
+      const peakCurve = Math.sin(progress * Math.PI);
+      const scale = 0.92 + peakCurve * 0.3; // 0.92 -> 1.22 -> 0.92
+      zoomLayer.style.setProperty('--wheel-scroll-scale', scale.toFixed(3));
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateScrollZoom);
+        }
+      },
+      { passive: true }
+    );
+    updateScrollZoom();
+  }
 })();

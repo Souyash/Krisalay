@@ -1060,7 +1060,24 @@ button, input, textarea {
    ========================================================= */
 .wheel-section {
   background: linear-gradient(180deg, var(--bg) 0%, #ffffff 100%);
-  padding: 72px 0;
+  padding: 56px 0 32px;
+  overflow: visible;
+}
+
+.wheel-scroll-track {
+  min-height: 170vh;
+  position: relative;
+  overflow: visible;
+}
+
+.wheel-sticky-frame {
+  position: sticky;
+  top: 74px;
+  min-height: calc(100vh - 74px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px 0;
   overflow: visible;
 }
 
@@ -1069,7 +1086,15 @@ button, input, textarea {
   max-width: 680px;
   width: 100%;
   margin: 0 auto;
-  padding: 16px;
+  padding: 28px;
+  overflow: visible;
+}
+
+.wheel-zoom-layer {
+  transform: scale(var(--wheel-scroll-scale, 0.92));
+  transform-origin: center center;
+  will-change: transform;
+  overflow: visible;
 }
 
 .wheel-svg {
@@ -1125,19 +1150,19 @@ button, input, textarea {
 
 /* Dim non-hovered segments when one is active */
 .wheel-stage.is-paused .wheel-petal {
-  opacity: 0.75;
+  opacity: 0.72;
 }
 
 .wheel-stage.is-paused .wheel-petal.is-active,
 .wheel-petal:hover,
 .wheel-petal:focus-visible {
   opacity: 1 !important;
-  transform: scale(1.12);
-  filter: drop-shadow(0 14px 24px rgba(15, 23, 42, 0.28));
+  transform: scale(1.14);
+  filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.32));
 }
 
 .wheel-petal:active {
-  transform: scale(1.16);
+  transform: scale(1.18);
 }
 
 .wheel-petal-text {
@@ -1158,7 +1183,7 @@ button, input, textarea {
   fill: #c81010;
   font-family: "Dosis", "Plus Jakarta Sans", sans-serif;
   font-weight: 800;
-  font-size: 26px;
+  font-size: 31px;
   letter-spacing: 0.04em;
   text-anchor: middle;
 }
@@ -1167,7 +1192,7 @@ button, input, textarea {
   fill: #e6b800;
   font-family: "Dosis", "Plus Jakarta Sans", sans-serif;
   font-weight: 800;
-  font-size: 18px;
+  font-size: 20px;
   letter-spacing: 0.08em;
   text-anchor: middle;
 }
@@ -1231,5 +1256,8 @@ button, input, textarea {
   .wheel-ring,
   .wheel-label-spin {
     animation: none !important;
+  }
+  .wheel-zoom-layer {
+    transform: scale(1) !important;
   }
 }
