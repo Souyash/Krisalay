@@ -374,41 +374,60 @@
   const total = WHEEL_INITIATIVES.length;
   const stepDeg = 360 / total; // 36 deg per segment
 
-  // Geometry for bigger center hub (rHub=105 -> ~34% of total diameter) & fuller outer petals
-  const rInner = 98;
-  const rOuter = 305;
-  const rCorner = 26;
-  const halfNeckDeg = 6.0;
-  const halfOuterDeg = 14.5;
+  // Exact geometry matching the reference diagram:
+  // Circular-arc outer wedge + stepped narrow neck with darker collar
+  const rInner = 104;
+  const rShoulder = 142;
+  const rOuter = 296;
+  const halfWedgeDeg = 14.2; // 28.4 deg wedge -> crisp 7.6 deg white gap between wedges
+  const halfNeckDeg = 5.4;   // Narrow neck connecting into the white center hub
 
   function polar(r, deg) {
     const rad = ((deg - 90) * Math.PI) / 180;
     return { x: r * Math.cos(rad), y: r * Math.sin(rad) };
   }
 
-  function buildPetalPath(centerDeg) {
-    const a1 = centerDeg - halfNeckDeg;
-    const a2 = centerDeg + halfNeckDeg;
-    const b1 = centerDeg - halfOuterDeg;
-    const b2 = centerDeg + halfOuterDeg;
+  function buildWedgeWithNeckPath(centerDeg) {
+    const wL = centerDeg - halfWedgeDeg;
+    const wR = centerDeg + halfWedgeDeg;
+    const nL = centerDeg - halfNeckDeg;
+    const nR = centerDeg + halfNeckDeg;
 
-    const pInnerLeft = polar(rInner, a1);
-    const pInnerRight = polar(rInner, a2);
-    const pNeckCtrlL = polar(rInner + 48, centerDeg - halfNeckDeg * 1.15);
-    const pNeckCtrlR = polar(rInner + 48, centerDeg + halfNeckDeg * 1.15);
-    const pOuterLeftPre = polar(rOuter - rCorner, b1);
-    const pOuterRightPre = polar(rOuter - rCorner, b2);
-    const pOuterCtrlL = polar(rOuter + 8, b1 + 3);
-    const pOuterCtrlR = polar(rOuter + 8, b2 - 3);
-    const pOuterMid = polar(rOuter + 10, centerDeg);
+    const pNeckInL = polar(rInner, nL);
+    const pNeckOutL = polar(rShoulder, nL);
+    const pShoulderL = polar(rShoulder + 6, wL);
+    const pOuterL = polar(rOuter, wL);
+    const pOuterR = polar(rOuter, wR);
+    const pShoulderR = polar(rShoulder + 6, wR);
+    const pNeckOutR = polar(rShoulder, nR);
+    const pNeckInR = polar(rInner, nR);
 
     return [
-      `M ${pInnerLeft.x.toFixed(2)} ${pInnerLeft.y.toFixed(2)}`,
-      `Q ${pNeckCtrlL.x.toFixed(2)} ${pNeckCtrlL.y.toFixed(2)} ${pOuterLeftPre.x.toFixed(2)} ${pOuterLeftPre.y.toFixed(2)}`,
-      `Q ${pOuterCtrlL.x.toFixed(2)} ${pOuterCtrlL.y.toFixed(2)} ${pOuterMid.x.toFixed(2)} ${pOuterMid.y.toFixed(2)}`,
-      `Q ${pOuterCtrlR.x.toFixed(2)} ${pOuterCtrlR.y.toFixed(2)} ${pOuterRightPre.x.toFixed(2)} ${pOuterRightPre.y.toFixed(2)}`,
-      `Q ${pNeckCtrlR.x.toFixed(2)} ${pNeckCtrlR.y.toFixed(2)} ${pInnerRight.x.toFixed(2)} ${pInnerRight.y.toFixed(2)}`,
-      `A ${rInner} ${rInner} 0 0 0 ${pInnerLeft.x.toFixed(2)} ${pInnerLeft.y.toFixed(2)}`,
+      `M ${pNeckInL.x.toFixed(2)} ${pNeckInL.y.toFixed(2)}`,
+      `L ${pNeckOutL.x.toFixed(2)} ${pNeckOutL.y.toFixed(2)}`,
+      `L ${pShoulderL.x.toFixed(2)} ${pShoulderL.y.toFixed(2)}`,
+      `L ${pOuterL.x.toFixed(2)} ${pOuterL.y.toFixed(2)}`,
+      `A ${rOuter} ${rOuter} 0 0 1 ${pOuterR.x.toFixed(2)} ${pOuterR.y.toFixed(2)}`,
+      `L ${pShoulderR.x.toFixed(2)} ${pShoulderR.y.toFixed(2)}`,
+      `L ${pNeckOutR.x.toFixed(2)} ${pNeckOutR.y.toFixed(2)}`,
+      `L ${pNeckInR.x.toFixed(2)} ${pNeckInR.y.toFixed(2)}`,
+      'Z',
+    ].join(' ');
+  }
+
+  function buildNeckCollarPath(centerDeg) {
+    const nL = centerDeg - halfNeckDeg;
+    const nR = centerDeg + halfNeckDeg;
+    const pInL = polar(rInner, nL);
+    const pOutL = polar(rShoulder, nL);
+    const pOutR = polar(rShoulder, nR);
+    const pInR = polar(rInner, nR);
+
+    return [
+      `M ${pInL.x.toFixed(2)} ${pInL.y.toFixed(2)}`,
+      `L ${pOutL.x.toFixed(2)} ${pOutL.y.toFixed(2)}`,
+      `A ${rShoulder} ${rShoulder} 0 0 1 ${pOutR.x.toFixed(2)} ${pOutR.y.toFixed(2)}`,
+      `L ${pInR.x.toFixed(2)} ${pInR.y.toFixed(2)}`,
       'Z',
     ].join(' ');
   }
@@ -422,15 +441,22 @@
     g.setAttribute('aria-label', `${item.title} — click to view details`);
     g.dataset.id = item.id;
 
-    // Petal shape
+    // Main colored wedge + neck
     const path = document.createElementNS(SVG_NS, 'path');
-    path.setAttribute('d', buildPetalPath(angle));
+    path.setAttribute('d', buildWedgeWithNeckPath(angle));
     path.setAttribute('fill', item.color);
     path.setAttribute('filter', 'url(#petalInnerShadow)');
     g.appendChild(path);
 
-    // Label group positioned at petal center; counter-rotates to stay upright
-    const labelPos = polar(216, angle);
+    // Darker shaded neck collar matching the reference diagram
+    const collar = document.createElementNS(SVG_NS, 'path');
+    collar.setAttribute('d', buildNeckCollarPath(angle));
+    collar.setAttribute('fill', 'rgba(0, 0, 0, 0.2)');
+    collar.setAttribute('pointer-events', 'none');
+    g.appendChild(collar);
+
+    // Label group positioned at wedge center; counter-rotates to stay upright
+    const labelPos = polar(222, angle);
     const labelAnchor = document.createElementNS(SVG_NS, 'g');
     labelAnchor.setAttribute(
       'transform',
